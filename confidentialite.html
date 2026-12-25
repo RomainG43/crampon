@@ -54,8 +54,13 @@ th,td{text-align:left;vertical-align:top;padding:10px 12px 10px 0;border-bottom:
 
 <h2>Partage</h2>
 <p>Une image, un fichier GPX ou un lien ne part que si tu choisis de le partager.</p>
-<p>Un lien contient le trajet lui-même : son nom, son tracé, ses chiffres et, si tu le donnes, ton prénom. Le départ et l'arrivée sont masqués sur 150 m, ainsi que les abords du lieu que tu as marqué comme domicile. Toute personne qui a le lien peut voir le trajet, et un lien envoyé ne peut pas être repris.</p>
-<p>La page web qui affiche le trajet est hébergée par GitHub. Le tracé se trouve dans une partie du lien que ton navigateur ne transmet pas à GitHub. Pour dessiner la carte, la page demande la zone affichée à OpenFreeMap, Amazon (relief) et l'IGN. Si tu installes Crampon depuis cette page, le trajet passe par le Play Store de Google pour s'ouvrir au premier lancement.</p>
+<p>Un lien contient le trajet lui-même : son nom, son tracé, ses chiffres et, si tu le donnes, ton prénom. Le départ et l'arrivée sont masqués sur 150 m, ainsi que les abords du lieu que tu as marqué comme domicile. Toute personne qui a le lien peut voir le trajet, et un lien envoyé ne peut pas être repris. Pour effacer un trajet avant, écris à l'adresse en haut de cette page en joignant le lien.</p>
+<p>Le trajet est chiffré par l'appli, puis déposé sur le serveur de Crampon, hébergé par Cloudflare dans l'Union européenne. La clé se trouve dans le lien : ni le serveur ni l'auteur ne peuvent lire le trajet. Il est effacé après un an sans être ouvert. Sans réseau, l'appli crée un lien plus long, qui contient directement le trajet.</p>
+<p>La page web qui affiche le trajet est hébergée par GitHub. La clé, ou le tracé, se trouve dans une partie du lien que ton navigateur ne transmet pas à GitHub. Pour dessiner la carte, la page demande la zone affichée à OpenFreeMap, Amazon (relief) et l'IGN. Si tu installes Crampon depuis cette page, le trajet passe par le Play Store de Google pour s'ouvrir au premier lancement.</p>
+
+<h2>Sortie en groupe</h2>
+<p>Quand tu crées ou rejoins un groupe, ta position, ta direction, ton type de véhicule et ton prénom sont envoyés aux autres membres, toutes les 5 secondes environ si tu bouges. Tout est chiffré par l'appli : le serveur de Crampon relaie les messages sans pouvoir les lire. Il garde seulement la dernière position chiffrée de chacun, pendant la sortie.</p>
+<p>Toute personne qui a le lien peut rejoindre le groupe et voir les positions. Le partage s'arrête quand tu quittes le groupe, quand son créateur le termine, et au plus tard après 12 heures.</p>
 
 <h2>Passages bloqués partagés</h2>
 <p>Quand tu marques un passage bloqué, tu choisis « Pour moi seul » ou « Prévenir les autres ». Dans le second cas, l'appli envoie au serveur de Crampon le point exact, la raison, ton type de véhicule et un numéro tiré au sort par l'appli. Ce numéro sert seulement à ne pas compter deux fois le même pilote. Il est transformé avant d'être enregistré, si bien que deux signalements d'une même personne ne peuvent pas être reliés. Donner son avis sur un passage envoie les mêmes informations.</p>
