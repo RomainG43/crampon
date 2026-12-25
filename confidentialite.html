@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Confidentialité de Crampon</title>
+<style>
+:root{--fond:#fff;--texte:#1a1a1a;--doux:#555;--ligne:#ddd;--accent:#b83e00}
+@media (prefers-color-scheme:dark){:root{--fond:#121214;--texte:#e4e4e8;--doux:#a6a6ae;--ligne:#34343a;--accent:#ff9f1c}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--fond);color:var(--texte);font:17px/1.6 system-ui,sans-serif}
+main{max-width:720px;margin:0 auto;padding:32px 20px 64px}
+header{display:flex;align-items:center;gap:16px;margin-bottom:8px}
+header img{width:64px;height:64px;border-radius:14px}
+h1{font-size:1.7rem;line-height:1.2;margin:0}
+h2{font-size:1.2rem;margin:32px 0 8px}
+p{margin:0 0 12px}
+.doux{color:var(--doux)}
+a{color:var(--accent)}
+.defile{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.95rem}
+th,td{text-align:left;vertical-align:top;padding:10px 12px 10px 0;border-bottom:1px solid var(--ligne)}
+</style>
+</head>
+<body>
+<main>
+<header><img src="icone.png" alt=""><h1>Confidentialité de Crampon</h1></header>
+<p class="doux">Application Android « Crampon : GPS quad, moto, VTT » (fr.crampon.app). Mise à jour le 25 décembre 2026.</p>
+<p>Crampon est éditée par Romain Gibert. Contact : <a href="mailto:romaingibus@gmail.com">romaingibus@gmail.com</a>.</p>
+
+<h2>Ta position</h2>
+<p>L'appli utilise ta position précise pour t'afficher sur la carte, calculer tes itinéraires et enregistrer tes sorties. Pendant un enregistrement, elle continue même écran éteint, avec une notification, jusqu'à ce que tu touches STOP.</p>
+<p>Les itinéraires et les détours sont calculés sur ton téléphone : ton départ et ton arrivée ne sont pas envoyés pour ce calcul.</p>
+
+<h2>Ce qui reste sur ton téléphone</h2>
+<p>Tes trajets, tes lieux favoris, les passages bloqués et tes réglages. L'appli n'a ni compte, ni publicité, ni mesure d'audience. Son auteur ne reçoit aucune de tes données. Si la sauvegarde Google de ton téléphone est active, elle peut en garder une copie.</p>
+
+<h2>Ce qui part sur Internet</h2>
+<p>Certaines fonctions interrogent des services extérieurs, par connexion chiffrée :</p>
+<div class="defile"><table>
+<thead><tr><th scope="col">Fonction</th><th scope="col">Service</th><th scope="col">Donnée envoyée</th></tr></thead>
+<tbody>
+<tr><td>Fonds de carte et parcelles</td><td>OpenTopoMap, IGN, OpenStreetMap</td><td>Zone affichée</td></tr>
+<tr><td>Données d'itinéraire</td><td>brouter.de</td><td>Région téléchargée</td></tr>
+<tr><td>Recherche d'adresse</td><td>IGN</td><td>Texte tapé</td></tr>
+<tr><td>Recherche de lieux</td><td>OpenStreetMap, par Overpass</td><td>Position, type ou nom du lieu</td></tr>
+<tr><td>Fiche d'un trajet : communes</td><td>geo.api.gouv.fr</td><td>Points du tracé</td></tr>
+<tr><td>Fiche d'un trajet : chemins et sommet</td><td>OpenStreetMap, par Overpass</td><td>Points du tracé</td></tr>
+<tr><td>Fiche d'un trajet : météo</td><td>Open-Meteo</td><td>Point de départ et date</td></tr>
+</tbody></table></div>
+<p style="margin-top:12px">Ces services voient aussi ton adresse IP, comme tout site Internet, et appliquent leurs propres règles.</p>
+
+<h2>Partage</h2>
+<p>Une image ou un fichier GPX ne part que si tu choisis de le partager.</p>
+
+<h2>Supprimer tes données</h2>
+<p>Supprime un trajet dans Mes trajets, ou désinstalle l'appli pour tout effacer du téléphone. Les fichiers GPX exportés restent dans Téléchargements : supprime-les toi-même.</p>
+</main>
+</body>
+</html>
