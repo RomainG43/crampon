@@ -1,0 +1,42 @@
+# Copie chaque semaine les données d'itinéraire de BRouter (OpenStreetMap, licence ODbL) dans la version « donnees ».
+# L'appli Crampon les télécharge ici, pour ne pas charger le serveur de BRouter.
+name: Données d'itinéraire
+on:
+  schedule: [{ cron: '23 3 * * 2' }]
+  workflow_dispatch:
+  push: { paths: ['.github/workflows/donnees.yml'] }
+permissions: { contents: write }
+concurrency: donnees
+jobs:
+  copie:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          gh release view donnees >/dev/null 2>&1 || gh release create donnees --latest=false --title "Données d'itinéraire" --notes "Fichiers rd5 du projet BRouter (https://brouter.de), tirés d'OpenStreetMap. © les contributeurs d'OpenStreetMap, licence ODbL 1.0. Copie hebdomadaire pour l'appli Crampon."
+          mkdir -p d; cd d
+          for f in E0_N45 E0_N40 E5_N45 E5_N40 W5_N45 W5_N40 E0_N50; do
+            curl -fsS --retry 3 --retry-delay 30 -A "Crampon-copie/1.0 (+https://github.com/RomainG43/crampon)" -o $f.rd5 https://brouter.de/brouter/segments4/$f.rd5
+            # Un fichier vide ou tronqué ne remplace jamais le précédent
+            [ "$(stat -c %s $f.rd5)" -gt 100000 ] || { echo "$f trop petit"; exit 1; }
+            sleep 5
+          done
+          ls -l
+          for f in *.rd5; do gh release upload donnees $f --clobber -R "$GITHUB_REPOSITORY"; done
+          python3 - <<'P'
+          import json,glob,os,datetime
+          json.dump({"date":datetime.date.today().isoformat(),"fichiers":{f[:-4]:os.path.getsize(f) for f in sorted(glob.glob("*.rd5"))}},open("../donnees.json","w"),indent=1)
+          P
+      # Ce petit fichier garde aussi le dépôt actif : sinon GitHub arrête la copie automatique au bout de 60 jours
+      - run: |
+          git config user.name "Copie automatique"; git config user.email "actions@users.noreply.github.com"
+          git add donnees.json; git commit -qm "Données d'itinéraire du $(date +%F)" || true; git push -q
+      - run: |
+          for f in E0_N45 W5_N40; do
+            U=https://github.com/RomainG43/crampon/releases/download/donnees/$f.rd5
+            echo "CF HEAD $f $(curl -sIL -o /dev/null -w '%{http_code} %header{content-length} %header{etag}' $U)"
+            echo "CF PART $f $(curl -sL -r 1000-1999 -o /dev/null -w '%{http_code} %{size_download}' $U)"
+          done
