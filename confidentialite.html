@@ -33,7 +33,7 @@ th,td{text-align:left;vertical-align:top;padding:10px 12px 10px 0;border-bottom:
 <p>Les itinéraires et les détours sont calculés sur ton téléphone : ton départ et ton arrivée ne sont pas envoyés pour ce calcul.</p>
 
 <h2>Ce qui reste sur ton téléphone</h2>
-<p>Tes trajets, tes lieux favoris, les passages bloqués et tes réglages. L'appli n'a ni compte, ni publicité, ni mesure d'audience. Son auteur ne reçoit aucune de tes données. Si la sauvegarde Google de ton téléphone est active, elle peut en garder une copie.</p>
+<p>Tes trajets, tes lieux favoris, les passages bloqués et tes réglages. L'appli n'a ni compte, ni publicité, ni mesure d'audience. Son auteur ne reçoit rien, sauf les passages bloqués que tu choisis de partager. Si la sauvegarde Google de ton téléphone est active, elle peut en garder une copie.</p>
 
 <h2>Ce qui part sur Internet</h2>
 <p>Certaines fonctions interrogent des services extérieurs, par connexion chiffrée :</p>
@@ -41,7 +41,8 @@ th,td{text-align:left;vertical-align:top;padding:10px 12px 10px 0;border-bottom:
 <thead><tr><th scope="col">Fonction</th><th scope="col">Service</th><th scope="col">Donnée envoyée</th></tr></thead>
 <tbody>
 <tr><td>Fonds de carte et parcelles</td><td>OpenFreeMap, Amazon (relief), IGN, OpenTopoMap, OpenStreetMap</td><td>Zone affichée</td></tr>
-<tr><td>Données d'itinéraire</td><td>brouter.de</td><td>Région téléchargée</td></tr>
+<tr><td>Données d'itinéraire</td><td>GitHub</td><td>Région téléchargée</td></tr>
+<tr><td>Passages bloqués par les pilotes</td><td>Serveur de Crampon, hébergé par Cloudflare</td><td>Carré d'environ 100 km où tu te trouves</td></tr>
 <tr><td>Recherche d'adresse</td><td>IGN</td><td>Texte tapé</td></tr>
 <tr><td>Recherche de lieux</td><td>OpenStreetMap, par Overpass</td><td>Position, type ou nom du lieu</td></tr>
 <tr><td>Fiche d'un trajet : communes</td><td>geo.api.gouv.fr</td><td>Points du tracé</td></tr>
@@ -56,8 +57,13 @@ th,td{text-align:left;vertical-align:top;padding:10px 12px 10px 0;border-bottom:
 <p>Un lien contient le trajet lui-même : son nom, son tracé, ses chiffres et, si tu le donnes, ton prénom. Le départ et l'arrivée sont masqués sur 150 m, ainsi que les abords du lieu que tu as marqué comme domicile. Toute personne qui a le lien peut voir le trajet, et un lien envoyé ne peut pas être repris.</p>
 <p>La page web qui affiche le trajet est hébergée par GitHub. Le tracé se trouve dans une partie du lien que ton navigateur ne transmet pas à GitHub. Pour dessiner la carte, la page demande la zone affichée à OpenFreeMap, Amazon (relief) et l'IGN. Si tu installes Crampon depuis cette page, le trajet passe par le Play Store de Google pour s'ouvrir au premier lancement.</p>
 
+<h2>Passages bloqués partagés</h2>
+<p>Quand tu marques un passage bloqué, tu choisis « Pour moi seul » ou « Prévenir les autres ». Dans le second cas, l'appli envoie au serveur de Crampon le point exact, la raison, ton type de véhicule et un numéro tiré au sort par l'appli. Ce numéro sert seulement à ne pas compter deux fois le même pilote. Il est transformé avant d'être enregistré, si bien que deux signalements d'une même personne ne peuvent pas être reliés. Donner son avis sur un passage envoie les mêmes informations.</p>
+<p>Le point, la raison, le véhicule, la date du dernier avis et le nombre d'avis sont visibles par tous les utilisateurs. Ton nom, ton adresse IP et ton trajet ne sont pas enregistrés. Un passage s'efface après 60 jours à 2 ans sans confirmation, selon la raison. Les données sont stockées dans l'Union européenne par Cloudflare.</p>
+<p>Tu peux couper la réception des signalements : roue dentée, « Chemins privés et cadastre ».</p>
+
 <h2>Supprimer tes données</h2>
-<p>Supprime un trajet dans Mes trajets, ou désinstalle l'appli pour tout effacer du téléphone. Les fichiers GPX exportés restent dans Téléchargements : supprime-les toi-même.</p>
+<p>Supprime un trajet dans Mes trajets, ou désinstalle l'appli pour tout effacer du téléphone. Les fichiers GPX exportés restent dans Téléchargements : supprime-les toi-même. Pour faire retirer un passage partagé, écris à l'adresse en haut de cette page en indiquant son emplacement.</p>
 </main>
 </body>
 </html>
