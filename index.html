@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Crampon, le GPS des chemins pour quad, moto, 4x4 et VTT</title>
+<meta name="description" content="Boucles à la demande, guidage virage par virage et vigilance sur les chemins privés. Pour le quad, la moto, le 4x4 et le VTT.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="On te partage un trajet sur Crampon">
+<meta property="og:description" content="Ouvre le lien pour voir le tracé, les kilomètres et le dénivelé.">
+<meta property="og:image" content="https://romaing43.github.io/crampon/apercu.png">
+<meta property="og:url" content="https://romaing43.github.io/crampon/">
+<meta property="og:locale" content="fr_FR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#17402A">
+<link rel="icon" href="icone.png">
+<style>
+@font-face{font-family:Overpass;src:url(police/overpass.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{--sapin:#17402a;--encre:#16291e;--doux:#4a5f52;--mousse:#f0f5eb;--bouton:#e1eada;--jaune:#ffd400}
+*{box-sizing:border-box}
+html{color-scheme:light}
+body{margin:0;background:#fff;color:var(--encre);font:600 18px/1.5 Overpass,system-ui,sans-serif}
+h1,h2,p{margin:0;text-wrap:balance}
+h1{font-weight:800;font-size:clamp(1.7rem,6vw,2.6rem);line-height:1.12;letter-spacing:-.01em}
+h2{font-weight:800;font-size:1.3rem;line-height:1.25}
+a{color:var(--sapin)}
+[hidden]{display:none!important}
+.b{display:flex;align-items:center;justify-content:center;min-height:60px;padding:14px 22px 10px;border-radius:18px;border:0;font:800 1.15rem/1.2 Overpass,system-ui,sans-serif;text-decoration:none;text-align:center;cursor:pointer;background:var(--bouton);color:var(--encre)}
+.b.fort{background:var(--jaune)}
+.b.attente{background:var(--mousse);color:var(--doux);cursor:default}
+.b:focus-visible,a:focus-visible{outline:3px solid var(--sapin);outline-offset:3px}
+footer{padding:28px 20px calc(28px + env(safe-area-inset-bottom));color:var(--doux);font-size:.9rem;text-align:center}
+
+/* Trajet reçu : la carte d'abord, la fiche posée dessus */
+#carte{height:54vh;height:54svh;min-height:280px;background:#edf0d3}
+.fiche{position:relative;z-index:2;margin:-30px auto 0;max-width:640px;background:#fff;border-radius:28px 28px 0 0;padding:26px 20px 8px}
+.de{color:var(--doux)}
+.chiffres{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:18px 0}
+.chiffres div{background:var(--mousse);border-radius:16px;padding:11px 15px 8px}
+.chiffres dt{color:var(--doux);font-size:.9rem;line-height:1.3}
+.chiffres dd{margin:0;font-weight:800;font-size:1.6rem;line-height:1.2}
+.actions{display:grid;gap:10px}
+.note{margin-top:14px;color:var(--doux);font-size:.95rem;line-height:1.45}
+.alerte{background:var(--sapin);color:#fff;border-radius:16px;padding:14px 18px 11px;margin-bottom:14px}
+.maplibregl-ctrl-attrib{font:500 10px/1.4 Overpass,system-ui,sans-serif}
+@media (min-width:900px){
+  .trajet{display:grid;grid-template-columns:1fr 440px;min-height:100vh}
+  #carte{height:100vh;position:sticky;top:0}
+  .fiche{margin:0;border-radius:0;padding:44px 32px;align-self:center}
+}
+
+/* Accueil */
+.tete{background:var(--sapin);color:#fff;padding:26px 20px 0;overflow:hidden}
+.tete>div,.points{max-width:1040px;margin:0 auto}
+.marque{display:flex;align-items:center;gap:12px;font-weight:800;font-size:1.25rem}
+.marque img{width:44px;height:44px;border-radius:12px}
+.tete h1{margin:34px 0 14px;max-width:16ch;font-size:clamp(2.1rem,8vw,3.6rem)}
+.tete p{max-width:44ch;font-size:1.1rem}
+.tete .b{margin:24px 0 34px;max-width:340px}
+.tete .b.attente{background:#2a5a3e;color:#fff}
+.tel{display:block;width:100%;height:auto;border:8px solid #0c2116;border-bottom:0;border-radius:26px 26px 0 0}
+.points{padding:44px 20px 12px;display:grid;gap:30px}
+.points p{color:var(--doux);margin-top:4px;text-wrap:pretty}
+.points img{width:100%;height:auto;border-radius:20px;display:block}
+@media (min-width:760px){.points{grid-template-columns:1fr 1fr;column-gap:48px}.points img{grid-column:1/-1}}
+</style>
+</head>
+<body>
+
+<main id="trajet" class="trajet" hidden>
+  <div id="carte" role="img" aria-label="Carte du trajet"></div>
+  <section class="fiche">
+    <p class="alerte" id="absent" hidden>Crampon n'est pas encore installée sur ce téléphone.</p>
+    <p class="de" id="de"></p>
+    <h1 id="nom"></h1>
+    <dl class="chiffres" id="chiffres"></dl>
+    <div class="actions">
+      <a class="b fort" id="ouvrir" hidden>Ouvrir dans Crampon</a>
+      <a class="b" id="installer"></a>
+      <button class="b" id="gpx" type="button">Télécharger le GPX</button>
+    </div>
+    <p class="note" id="note"></p>
+    <p class="note">Avant de partir, vérifie sur place les panneaux et les barrières. Le départ et l'arrivée exacts sont masqués.</p>
+  </section>
+</main>
+
+<main id="accueil" hidden>
+  <div class="tete"><div>
+    <p class="alerte" id="abime" hidden style="background:#2a5a3e">Ce lien est incomplet : demande qu'on te le renvoie.</p>
+    <div class="marque"><img src="icone.png" alt="">Crampon</div>
+    <h1>Le GPS qui préfère les chemins</h1>
+    <p>Dis combien de kilomètres et de quel côté partir : Crampon trace la boucle et te guide, en quad, en moto, en 4x4 ou en VTT.</p>
+    <a class="b fort" id="installer2"></a>
+    <img class="tel" src="ecran-conduite.jpg" width="1200" height="540" alt="Écran de conduite : carte en relief, prochain virage à 180 mètres, 34 km/h">
+  </div></div>
+  <div class="points">
+    <div><h2>Les chemins privés, signalés</h2><p>Le tracé est comparé au cadastre et aux données de l'IGN. Les passages douteux s'affichent en orange, et tu peux les éviter.</p></div>
+    <div><h2>Sans réseau, tu restes guidé</h2><p>Les itinéraires et les détours se calculent sur ton téléphone, même au fond des bois, une fois les données de ta région téléchargées.</p></div>
+    <img src="ecran-boucle.jpg" width="1200" height="540" loading="lazy" alt="Écran de préparation d'une boucle de 30 km, avec le choix de la direction sur la carte">
+    <div><h2>Un passage bloqué ? Un détour</h2><p>Une barrière, un arbre en travers : tu le signales d'un appui et Crampon trouve un autre chemin.</p></div>
+    <div><h2>Tes sorties restent à toi</h2><p>Pas de compte, pas de publicité. Tes trajets restent sur ton téléphone tant que tu ne les partages pas.</p></div>
+  </div>
+</main>
+
+<footer><a href="confidentialite.html">Confidentialité</a><br>Crampon est éditée par Romain Gibert.</footer>
+
+<script>
+// Le jour où Crampon est ouverte à tous sur le Play Store : passer à true.
+const PUBLIEE = false;
+const STORE = "https://play.google.com/store/apps/details?id=fr.crampon.app";
+const $ = id => document.getElementById(id);
+const android = /Android/i.test(navigator.userAgent);
+
+// ---- Même format que RouteLink.kt dans l'appli
+const ABC = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_";
+function nombres(s) {
+  const out = []; let r = 0, m = 1;
+  for (const ch of s) {
+    const c = ABC.indexOf(ch); if (c < 0) return null;
+    r += (c & 31) * m;
+    if (c < 32) { out.push(r % 2 ? -(r + 1) / 2 : r / 2); r = 0; m = 1; } else m *= 32;
+  }
+  return out;
+}
+function lire(hash) {
+  const f = new URLSearchParams(hash);
+  if (f.get("v") !== "1" || f.get("z") !== "1") return null;
+  const n = nombres(f.get("g") || ""); if (!n || n.length < 4) return null;
+  const pts = []; let la = 0, lo = 0;
+  for (let i = 0; i + 1 < n.length; i += 2) { la += n[i]; lo += n[i + 1]; pts.push([lo / 1e5, la / 1e5]); }
+  if (pts.some(p => !(Math.abs(p[1]) <= 85 && Math.abs(p[0]) <= 180))) return null;
+  const nb = (k, max) => { const v = f.has(k) ? Number(f.get(k)) : NaN; return v >= 0 && v <= max ? v : null; };
+  return { pts, nom: (f.get("n") || "Trajet").slice(0, 80), de: (f.get("p") || "").slice(0, 30), boucle: f.get("k") === "L",
+    vehicule: { QUAD: "en quad", MOTO: "à moto", VTT: "à VTT", QUATRE_QUATRE: "en 4x4" }[f.get("m")] || "",
+    d: nb("d", 5e6), a: nb("a", 1e5), b: nb("b", 100), t: nb("t", 1e6), sortie: f.get("k") === "R" };
+}
+const fr = (v, n = 0) => v.toLocaleString("fr-FR", { maximumFractionDigits: n, minimumFractionDigits: n });
+
+function boutonStore(el, donnees) {
+  if (PUBLIEE) {
+    el.textContent = "Installer Crampon";
+    el.href = STORE + (donnees ? "&referrer=" + encodeURIComponent(donnees) : "");
+  } else { el.textContent = "Bientôt sur le Play Store"; el.classList.add("attente"); el.classList.remove("fort"); }
+}
+
+function montrerTrajet(t, hash) {
+  document.title = t.nom + " sur Crampon";
+  $("trajet").hidden = false;
+  $("nom").textContent = t.nom;
+  $("de").textContent = (t.de ? t.de + " te partage " : "On te partage ") + (t.boucle ? "cette boucle" : t.sortie ? "cette sortie" : "ce trajet") + (t.vehicule ? " " + t.vehicule : "");
+  const c = [];
+  if (t.d) c.push(["Distance", fr(t.d / 1000, 1) + " km"]);
+  if (t.a !== null) c.push(["Dénivelé", "+" + fr(t.a) + " m"]);
+  if (t.t) { const h = Math.floor(t.t / 3600), m = Math.floor(t.t % 3600 / 60); c.push(["Durée", h ? h + " h " + String(m).padStart(2, "0") : m + " min"]); }
+  if (t.b !== null) c.push(["Chemins", fr(100 - t.b) + " %"]);
+  for (const [k, v] of c) { const d = document.createElement("div"), a = document.createElement("dt"), b = document.createElement("dd"); a.textContent = k; b.textContent = v; d.append(a, b); $("chiffres").append(d); }
+
+  const absent = new URLSearchParams(location.search).has("absent");
+  $("absent").hidden = !absent;
+  boutonStore($("installer"), hash);
+  if (android) {
+    // Si Crampon n'est pas là, Android revient sur cette page avec ?absent
+    const retour = location.origin + location.pathname + "?absent#" + hash;
+    $("ouvrir").href = "intent://boucle?" + hash + "#Intent;scheme=crampon;S.browser_fallback_url=" + encodeURIComponent(retour) + ";end";
+    $("ouvrir").hidden = false;
+    if (absent && PUBLIEE) { $("ouvrir").classList.remove("fort"); $("installer").classList.add("fort"); $("installer").after($("ouvrir")); }
+    $("note").textContent = PUBLIEE ? "Une fois Crampon installée, reviens sur ce lien et touche « Ouvrir dans Crampon »." : "Pas encore l'appli ? Le fichier GPX s'ouvre dans la plupart des GPS.";
+  } else {
+    $("note").textContent = "Crampon fonctionne sur Android. Avec un iPhone ou un ordinateur, le fichier GPX s'ouvre dans la plupart des GPS.";
+    $("gpx").classList.add("fort");
+  }
+  $("gpx").onclick = () => {
+    const x = s => s.replace(/[&<>"]/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[ch]));
+    const g = '<?xml version="1.0" encoding="UTF-8"?>\n<gpx version="1.1" creator="Crampon" xmlns="http://www.topografix.com/GPX/1/1"><trk><name>' + x(t.nom) + "</name><trkseg>" +
+      t.pts.map(p => `<trkpt lat="${p[1]}" lon="${p[0]}"/>`).join("") + "</trkseg></trk></gpx>";
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([g], { type: "application/gpx+xml" }));
+    a.download = (t.nom.replace(/[^\p{L}\p{N} _-]/gu, "_").trim() || "Trajet") + ".gpx";
+    document.body.append(a); a.click(); a.remove();
+  };
+  carte(t);
+}
+
+async function carte(t) {
+  const css = document.createElement("link"); css.rel = "stylesheet"; css.href = "carte/maplibre-gl.css"; document.head.append(css);
+  await new Promise((ok, ko) => { const s = document.createElement("script"); s.src = "carte/maplibre-gl.js"; s.onload = ok; s.onerror = ko; document.head.append(s); });
+  const style = await (await fetch("carte/jour.json")).json();
+  style.sprite = new URL("carte/arbres", location.href).href;
+  if (style.sources.ign) style.sources.ign.attribution = "© IGN";
+  let [x0, y0] = t.pts[0], [x1, y1] = t.pts[0];
+  for (const [x, y] of t.pts) { x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); }
+  const bas = innerWidth < 900 ? 56 : 40;
+  const map = new maplibregl.Map({ container: "carte", style, bounds: [[x0, y0], [x1, y1]], fitBoundsOptions: { padding: { top: 34, left: 30, right: 30, bottom: bas } }, cooperativeGestures: innerWidth < 900, attributionControl: false, maxPitch: 60,
+    locale: { "CooperativeGesturesHandler.MobileHelpText": "Déplace la carte avec deux doigts", "CooperativeGesturesHandler.WindowsHelpText": "Ctrl + molette pour zoomer", "CooperativeGesturesHandler.MacHelpText": "⌘ + molette pour zoomer" } });
+  map.addControl(new maplibregl.AttributionControl({ compact: true }), "top-left");
+  map.once("style.load", () => {
+    const l = style.layers.findIndex(y => y.id === "nom-ruisseau"), avant = l < 0 ? undefined : "nom-ruisseau";
+    map.addSource("t", { type: "geojson", data: { type: "Feature", properties: {}, geometry: { type: "LineString", coordinates: t.pts } } });
+    const rond = { "line-cap": "round", "line-join": "round" };
+    map.addLayer({ id: "t1", type: "line", source: "t", layout: rond, paint: { "line-color": "#fff", "line-width": 9 } }, avant);
+    map.addLayer({ id: "t2", type: "line", source: "t", layout: rond, paint: { "line-color": "#e5169f", "line-width": 5 } }, avant);
+    window.pret = true;
+  });
+}
+
+const hash = location.hash.slice(1);
+const t = hash ? lire(hash) : null;
+if (t) montrerTrajet(t, hash);
+else { $("accueil").hidden = false; $("abime").hidden = !/(^|&)g=/.test(hash); boutonStore($("installer2")); }
+addEventListener("hashchange", () => location.reload());
+</script>
+</body>
+</html>
