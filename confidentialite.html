@@ -25,7 +25,7 @@ th,td{text-align:left;vertical-align:top;padding:10px 12px 10px 0;border-bottom:
 <body>
 <main>
 <header><img src="icone.png" alt=""><h1>Confidentialité de Crampon</h1></header>
-<p class="doux">Application Android « Crampon : GPS quad, moto, VTT » (fr.crampon.app). Mise à jour le 25 décembre 2026.</p>
+<p class="doux">Application Android « Crampon : GPS quad, moto, VTT » (fr.crampon.app). Mise à jour le 26 décembre 2026.</p>
 <p>Crampon est éditée par Romain Gibert. Contact : <a href="mailto:romaingibus@gmail.com">romaingibus@gmail.com</a>.</p>
 
 <h2>Ta position</h2>
@@ -33,7 +33,7 @@ th,td{text-align:left;vertical-align:top;padding:10px 12px 10px 0;border-bottom:
 <p>Les itinéraires et les détours sont calculés sur ton téléphone : ton départ et ton arrivée ne sont pas envoyés pour ce calcul.</p>
 
 <h2>Ce qui reste sur ton téléphone</h2>
-<p>Tes trajets, tes lieux favoris, les passages bloqués et tes réglages. L'appli n'a ni compte, ni publicité, ni mesure d'audience. Son auteur ne reçoit rien, sauf les passages bloqués que tu choisis de partager. Si la sauvegarde Google de ton téléphone est active, elle peut en garder une copie.</p>
+<p>Tes trajets, tes lieux favoris, ta liste d'amis, les passages bloqués et tes réglages. L'appli n'a ni compte, ni publicité, ni mesure d'audience. Son auteur ne reçoit rien, sauf les passages bloqués que tu choisis de partager. Si la sauvegarde Google de ton téléphone est active, elle peut en garder une copie.</p>
 
 <h2>Ce qui part sur Internet</h2>
 <p>Certaines fonctions interrogent des services extérieurs, par connexion chiffrée :</p>
@@ -62,6 +62,11 @@ th,td{text-align:left;vertical-align:top;padding:10px 12px 10px 0;border-bottom:
 <p>Quand tu crées ou rejoins un groupe, ta position, ta direction, ton type de véhicule et ton prénom sont envoyés aux autres membres, toutes les 5 secondes environ si tu bouges. Tout est chiffré par l'appli : le serveur de Crampon relaie les messages sans pouvoir les lire. Il garde seulement la dernière position chiffrée de chacun, pendant la sortie.</p>
 <p>Toute personne qui a le lien peut rejoindre le groupe et voir les positions. Le partage s'arrête quand tu quittes le groupe, quand son créateur le termine, et au plus tard après 12 heures.</p>
 
+<h2>Amis</h2>
+<p>Il n'y a ni compte ni annuaire : seule une personne qui a ton code (à scanner) ou ton lien d'ami peut t'envoyer une demande, et tu choisis d'accepter ou non. Ta liste d'amis reste sur ton téléphone. Un ami ne voit ta position que pendant une sortie en groupe que tu as rejointe.</p>
+<p>Une demande contient ton prénom et ton type de véhicule. Une invitation contient en plus les prénoms des autres invités et, si tu le choisis, un lien vers ta boucle. Ces messages sont chiffrés par l'appli et déposés dans une boîte sur le serveur de Crampon, hébergé par Cloudflare dans l'Union européenne, qui ne peut pas les lire. Ils sont effacés une fois traités, et au plus tard après 3 jours. Une boîte qui n'est plus utilisée est effacée après 13 mois environ.</p>
+<p>Si tu as au moins un ami, l'appli regarde de temps en temps, même fermée, si tu as reçu une invitation. Elle n'envoie pas ta position pour cela. Retirer un ami l'efface de ton téléphone et ses invitations ne s'affichent plus. Le code est lu par l'outil de Google Play présent sur ton téléphone : l'image de l'appareil photo n'est pas transmise à Crampon.</p>
+
 <h2>Passages bloqués partagés</h2>
 <p>Quand tu marques un passage bloqué, tu choisis « Pour moi seul » ou « Prévenir les autres ». Dans le second cas, l'appli envoie au serveur de Crampon le point exact, la raison, sa date de fin si l'interdiction est temporaire, ton type de véhicule et un numéro tiré au sort par l'appli. Ce numéro sert seulement à ne pas compter deux fois le même pilote. Il est transformé avant d'être enregistré, si bien que deux signalements d'une même personne ne peuvent pas être reliés. Donner son avis sur un passage envoie les mêmes informations.</p>
 <p>Le point, la raison, le véhicule, la date du dernier avis et le nombre d'avis sont visibles par tous les utilisateurs. Ton nom, ton adresse IP et ton trajet ne sont pas enregistrés. Un passage s'efface après 60 jours à 2 ans sans confirmation, selon la raison ; une interdiction temporaire s'efface à sa date de fin. Les données sont stockées dans l'Union européenne par Cloudflare.</p>
@@ -74,7 +79,7 @@ th,td{text-align:left;vertical-align:top;padding:10px 12px 10px 0;border-bottom:
 <li>pour un passage bloqué partagé : son emplacement (coordonnées, ou commune et nom du chemin) et sa date ;</li>
 <li>pour un trajet partagé : le lien.</li>
 </ul>
-<p>Ils sont effacés entièrement sous 30 jours, avis compris, et rien n'est conservé ensuite. Sans demande, un passage s'efface seul après 60 jours à 2 ans sans confirmation, un trajet partagé après un an sans être ouvert, et une sortie en groupe dès qu'elle se termine.</p>
+<p>Ils sont effacés entièrement sous 30 jours, avis compris, et rien n'est conservé ensuite. Sans demande, un passage s'efface seul après 60 jours à 2 ans sans confirmation, un trajet partagé après un an sans être ouvert, un message entre amis après 3 jours au plus, et une sortie en groupe dès qu'elle se termine.</p>
 </main>
 </body>
 </html>

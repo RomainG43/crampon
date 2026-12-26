@@ -143,7 +143,7 @@ function lire(hash) {
   if (pts.some(p => !(Math.abs(p[1]) <= 85 && Math.abs(p[0]) <= 180))) return null;
   const nb = (k, max) => { const v = f.has(k) ? Number(f.get(k)) : NaN; return v >= 0 && v <= max ? v : null; };
   return { pts, nom: (f.get("n") || "Trajet").slice(0, 80), de: (f.get("p") || "").slice(0, 30), boucle: f.get("k") === "L",
-    vehicule: { QUAD: "en quad", MOTO: "à moto", VTT: "à VTT", QUATRE_QUATRE: "en 4x4" }[f.get("m")] || "",
+    vehicule: { QUAD: "en quad", MOTO: "à moto", VTT: "à VTT", SSV: "en SSV", QUATRE_QUATRE: "en 4x4" }[f.get("m")] || "",
     d: nb("d", 5e6), a: nb("a", 1e5), b: nb("b", 100), t: nb("t", 1e6), sortie: f.get("k") === "R" };
 }
 const fr = (v, n = 0) => v.toLocaleString("fr-FR", { maximumFractionDigits: n, minimumFractionDigits: n });
@@ -180,6 +180,19 @@ function inviter(code) {
     : "Ouvre ce lien sur ton téléphone Android pour voir les autres pilotes en direct sur la carte.");
   if (!android) return;
   $("rejoindre").href = versAppli("groupe?c=" + code, "G" + code); $("rejoindre").hidden = false;
+  $("installer3").hidden = false; boutonStore($("installer3"));
+  $("mabsent").hidden = !new URLSearchParams(location.search).has("absent");
+}
+
+function ajouterAmi(code, nom) {
+  document.title = nom + " sur Crampon";
+  message(nom + " veut rouler avec toi", android
+    ? "Ajoute " + nom + " à tes amis dans Crampon : vous pourrez vous inviter à rouler sans vous renvoyer de lien."
+    : "Ouvre ce lien sur ton téléphone Android pour ajouter " + nom + " à tes amis dans Crampon.");
+  if (!android) return;
+  const n = encodeURIComponent(nom);
+  $("rejoindre").textContent = "Ajouter dans Crampon";
+  $("rejoindre").href = versAppli("ami?c=" + code + "&n=" + n, "A" + code + "." + n); $("rejoindre").hidden = false;
   $("installer3").hidden = false; boutonStore($("installer3"));
   $("mabsent").hidden = !new URLSearchParams(location.search).has("absent");
 }
@@ -246,6 +259,10 @@ const hash = location.hash.slice(1), CODE = /^[0-9A-Za-z]{12}$/;
 function accueil(abime) { $("accueil").hidden = false; $("abime").hidden = !abime; boutonStore($("installer2")); }
 (async () => {
   if (hash[0] === "G" && CODE.test(hash.slice(1))) return inviter(hash.slice(1));
+  if (hash[0] === "A" && hash[13] === "." && CODE.test(hash.slice(1, 13))) {
+    let nom = ""; try { nom = decodeURIComponent(hash.slice(14)).replace(/\p{Cc}/gu, "").trim().slice(0, 20); } catch {}
+    return ajouterAmi(hash.slice(1, 13), nom || "Un pilote");
+  }
   if (CODE.test(hash)) {
     try {
       const h = await chercher(hash), t = h && lire(h);
