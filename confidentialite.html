@@ -25,15 +25,15 @@ th,td{text-align:left;vertical-align:top;padding:10px 12px 10px 0;border-bottom:
 <body>
 <main>
 <header><img src="icone.png" alt=""><h1>Confidentialité de Crampon</h1></header>
-<p class="doux">Application Android « Crampon : GPS quad, moto, VTT » (fr.crampon.app). Mise à jour le 26 décembre 2026.</p>
+<p class="doux">Application Crampon pour Android et iPhone (fr.crampon.app). Mise à jour le 28 décembre 2026.</p>
 <p>Crampon est éditée par Romain Gibert. Contact : <a href="mailto:romaingibus@gmail.com">romaingibus@gmail.com</a>.</p>
 
 <h2>Ta position</h2>
-<p>L'appli utilise ta position précise pour t'afficher sur la carte, calculer tes itinéraires et enregistrer tes sorties. Pendant un enregistrement, elle continue même écran éteint, avec une notification, jusqu'à ce que tu touches STOP.</p>
+<p>L'appli utilise ta position précise pour t'afficher sur la carte, calculer tes itinéraires et enregistrer tes sorties. Pendant un enregistrement, elle continue même écran éteint, jusqu'à ce que tu l'arrêtes. Ton téléphone le signale : une notification sur Android, un indicateur bleu en haut de l'écran sur iPhone.</p>
 <p>Les itinéraires et les détours sont calculés sur ton téléphone : ton départ et ton arrivée ne sont pas envoyés pour ce calcul.</p>
 
 <h2>Ce qui reste sur ton téléphone</h2>
-<p>Tes trajets, tes lieux favoris, ta liste d'amis, les passages bloqués et tes réglages. L'appli n'a ni compte, ni publicité, ni mesure d'audience. Son auteur ne reçoit rien, sauf les passages bloqués que tu choisis de partager. Si la sauvegarde Google de ton téléphone est active, elle peut en garder une copie.</p>
+<p>Tes trajets, tes lieux favoris, ta liste d'amis, les passages bloqués et tes réglages. L'appli n'a ni compte, ni publicité, ni mesure d'audience. Son auteur ne reçoit rien, sauf les passages bloqués que tu choisis de partager. Si la sauvegarde Google (Android) ou iCloud (iPhone) de ton téléphone est active, elle peut en garder une copie.</p>
 
 <h2>Ce qui part sur Internet</h2>
 <p>Certaines fonctions interrogent des services extérieurs, par connexion chiffrée :</p>
@@ -56,24 +56,24 @@ th,td{text-align:left;vertical-align:top;padding:10px 12px 10px 0;border-bottom:
 <p>Une image, un fichier GPX ou un lien ne part que si tu choisis de le partager.</p>
 <p>Un lien contient le trajet lui-même : son nom, son tracé, ses chiffres et, si tu le donnes, ton prénom. Le départ et l'arrivée sont masqués sur 150 m, ainsi que les abords du lieu que tu as marqué comme domicile. Toute personne qui a le lien peut voir le trajet, et un lien envoyé ne peut pas être repris. Pour effacer un trajet avant, écris à l'adresse en haut de cette page en joignant le lien.</p>
 <p>Le trajet est chiffré par l'appli, puis déposé sur le serveur de Crampon, hébergé par Cloudflare dans l'Union européenne. La clé se trouve dans le lien : ni le serveur ni l'auteur ne peuvent lire le trajet. Il est effacé après un an sans être ouvert. Sans réseau, l'appli crée un lien plus long, qui contient directement le trajet.</p>
-<p>La page web qui affiche le trajet est hébergée par GitHub. La clé, ou le tracé, se trouve dans une partie du lien que ton navigateur ne transmet pas à GitHub. Pour dessiner la carte, la page demande la zone affichée à OpenFreeMap, Amazon (relief) et l'IGN. Si tu installes Crampon depuis cette page, le trajet passe par le Play Store de Google pour s'ouvrir au premier lancement.</p>
+<p>La page web qui affiche le trajet est hébergée par GitHub. La clé, ou le tracé, se trouve dans une partie du lien que ton navigateur ne transmet pas à GitHub. Pour dessiner la carte, la page demande la zone affichée à OpenFreeMap, Amazon (relief) et l'IGN. Sur Android, si tu installes Crampon depuis cette page, le trajet passe par le Play Store de Google pour s'ouvrir au premier lancement.</p>
 
 <h2>Sortie en groupe</h2>
-<p>Quand tu crées ou rejoins un groupe, ta position, ta direction, ton type de véhicule et ton prénom sont envoyés aux autres membres, toutes les 5 secondes environ si tu bouges. Tout est chiffré par l'appli : le serveur de Crampon relaie les messages sans pouvoir les lire. Il garde seulement la dernière position chiffrée de chacun, pendant la sortie.</p>
+<p>Quand tu crées ou rejoins un groupe, ta position, ta direction, ton activité et ton prénom sont envoyés aux autres membres, toutes les 5 secondes environ si tu bouges. Tout est chiffré par l'appli : le serveur de Crampon relaie les messages sans pouvoir les lire. Il garde seulement la dernière position chiffrée de chacun, pendant la sortie.</p>
 <p>Toute personne qui a le lien peut rejoindre le groupe et voir les positions. Le partage s'arrête quand tu quittes le groupe, quand son créateur le termine, et au plus tard après 12 heures.</p>
 
 <h2>Amis</h2>
 <p>Il n'y a ni compte ni annuaire : seule une personne qui a ton code (à scanner) ou ton lien d'ami peut t'envoyer une demande, et tu choisis d'accepter ou non. Ta liste d'amis reste sur ton téléphone. Un ami ne voit ta position que pendant une sortie en groupe que tu as rejointe.</p>
-<p>Une demande contient ton prénom et ton type de véhicule. Une invitation contient en plus les prénoms des autres invités et, si tu le choisis, un lien vers ta boucle. Ces messages sont chiffrés par l'appli et déposés dans une boîte sur le serveur de Crampon, hébergé par Cloudflare dans l'Union européenne, qui ne peut pas les lire. Ils sont effacés une fois traités, et au plus tard après 3 jours. Une boîte qui n'est plus utilisée est effacée après 13 mois environ.</p>
-<p>Si tu as au moins un ami, l'appli regarde de temps en temps, même fermée, si tu as reçu une invitation. Elle n'envoie pas ta position pour cela. Retirer un ami l'efface de ton téléphone et ses invitations ne s'affichent plus. Le code est lu par l'outil de Google Play présent sur ton téléphone : l'image de l'appareil photo n'est pas transmise à Crampon.</p>
+<p>Une demande contient ton prénom et ton activité. Une invitation contient en plus les prénoms des autres invités et, si tu le choisis, un lien vers ta boucle. Ces messages sont chiffrés par l'appli et déposés dans une boîte sur le serveur de Crampon, hébergé par Cloudflare dans l'Union européenne, qui ne peut pas les lire. Ils sont effacés une fois traités, et au plus tard après 3 jours. Une boîte qui n'est plus utilisée est effacée après 13 mois environ.</p>
+<p>Si tu as au moins un ami, l'appli regarde de temps en temps si tu as reçu une invitation, même fermée sur Android, seulement ouverte sur iPhone. Elle n'envoie pas ta position pour cela. Retirer un ami l'efface de ton téléphone et ses invitations ne s'affichent plus. Le code est lu sur ton téléphone, par l'outil de Google Play sur Android et par iOS sur iPhone : l'image de l'appareil photo n'est pas transmise à Crampon.</p>
 
 <h2>Passages bloqués partagés</h2>
-<p>Quand tu marques un passage bloqué, tu choisis « Pour moi seul » ou « Prévenir les autres ». Dans le second cas, l'appli envoie au serveur de Crampon le point exact, la raison, sa date de fin si l'interdiction est temporaire, ton type de véhicule et un numéro tiré au sort par l'appli. Ce numéro sert seulement à ne pas compter deux fois le même pilote. Il est transformé avant d'être enregistré, si bien que deux signalements d'une même personne ne peuvent pas être reliés. Donner son avis sur un passage envoie les mêmes informations.</p>
+<p>Quand tu marques un passage bloqué, tu choisis « Pour moi seul » ou « Prévenir les autres ». Dans le second cas, l'appli envoie au serveur de Crampon le point exact, la raison, sa date de fin si l'interdiction est temporaire, ton activité et un numéro tiré au sort par l'appli. Ce numéro sert seulement à ne pas compter deux fois le même pilote. Il est transformé avant d'être enregistré, si bien que deux signalements d'une même personne ne peuvent pas être reliés. Donner son avis sur un passage envoie les mêmes informations.</p>
 <p>Le point, la raison, le véhicule, la date du dernier avis et le nombre d'avis sont visibles par tous les utilisateurs. Ton nom, ton adresse IP et ton trajet ne sont pas enregistrés. Un passage s'efface après 60 jours à 2 ans sans confirmation, selon la raison ; une interdiction temporaire s'efface à sa date de fin. Les données sont stockées dans l'Union européenne par Cloudflare.</p>
 <p>Tu peux couper la réception des signalements : roue dentée, « Chemins privés et cadastre ».</p>
 
 <h2 id="supprimer">Supprimer tes données de Crampon</h2>
-<p><strong>Sur ton téléphone</strong> : supprime un trajet dans Mes trajets, ou désinstalle l'appli pour tout effacer. Les fichiers GPX exportés restent dans Téléchargements : supprime-les toi-même.</p>
+<p><strong>Sur ton téléphone</strong> : supprime un trajet dans Mes trajets, ou désinstalle l'appli pour tout effacer. Les fichiers GPX exportés restent là où tu les as gardés (Téléchargements sur Android, Fichiers sur iPhone) : supprime-les toi-même.</p>
 <p><strong>Sur le serveur de Crampon</strong> : écris à <a href="mailto:romaingibus@gmail.com?subject=Crampon%20:%20suppression%20de%20donn%C3%A9es">romaingibus@gmail.com</a>, avec :</p>
 <ul>
 <li>pour un passage bloqué partagé : son emplacement (coordonnées, ou commune et nom du chemin) et sa date ;</li>
