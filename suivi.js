@@ -118,6 +118,7 @@ function afficher() {
     $("coord").textContent = geo(p.a, p.o);
     $("fraicheur").textContent = "Position d'il y a " + age(vieux) + (p.e > 0 ? ", à " + p.e + " m près" : "") + (p.b != null ? ", batterie " + p.b + " %" : "");
     $("conseil").textContent = panne ? "Appelle " + qui + " pour savoir ce qu'il faut : remorque, outils, essence." : "Essaie d'abord d'appeler " + qui + ". Sans réponse, ou en cas de danger, appelle le 112.";
+    $("informer").textContent = "Informe " + (nom() || "ton proche") + " que tu as vu son alerte :";
     const u = p.a + "," + p.o;
     $("yaller").href = /iPhone|iPad|iPod/.test(navigator.userAgent) ? "https://maps.apple.com/?daddr=" + u : "https://www.google.com/maps/dir/?api=1&destination=" + u;
   }
