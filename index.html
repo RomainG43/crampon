@@ -192,7 +192,7 @@ const android = /Android/i.test(navigator.userAgent), iphone = /iPhone|iPod/i.te
 // Le jour où Crampon est sur l'App Store : mettre ici l'adresse de sa fiche.
 const APPSTORE = "";
 // Dernière version disponible. Les blocs « data-depuis » d'une version plus récente restent cachés.
-const VERSION = 61;
+const VERSION = 63;
 for (const e of document.querySelectorAll("[data-depuis]")) e.hidden = Number(e.dataset.depuis) > VERSION;
 
 // ---- Même format que RouteLink.kt dans l'appli
