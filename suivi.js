@@ -25,7 +25,7 @@ async function clair(d) {
 const heure = (ms) => new Date(ms).toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" });
 const km = (m) => (m / 1000).toLocaleString("fr-FR", { maximumFractionDigits: 1, minimumFractionDigits: 1 }) + " km";
 const age = (ms) => { const s = Math.max(1, Math.round(ms / 1000)); if (s < 60) return s + " s"; const m = Math.floor(s / 60); return m < 60 ? m + " min" : Math.floor(m / 60) + " h " + String(m % 60).padStart(2, "0"); };
-const geo = (a, o) => Math.abs(a).toLocaleString("fr-FR", { minimumFractionDigits: 4, maximumFractionDigits: 4 }) + (a < 0 ? " S, " : " N, ") + Math.abs(o).toLocaleString("fr-FR", { minimumFractionDigits: 4, maximumFractionDigits: 4 }) + (o < 0 ? " O" : " E");
+const geo = (a, o) => Math.abs(a).toLocaleString("fr-FR", { minimumFractionDigits: 5, maximumFractionDigits: 5 }) + (a < 0 ? " S, " : " N, ") + Math.abs(o).toLocaleString("fr-FR", { minimumFractionDigits: 5, maximumFractionDigits: 5 }) + (o < 0 ? " O" : " E");
 
 // ---- Ce que l'on sait
 let ecart = 0, fin = 0, p = null, prevu = [], morceaux = [], coupe = 0, fini = false, attente = false, alerteVue = 0;
@@ -102,7 +102,7 @@ function afficher() {
     // Un ordinateur ne téléphone pas : on dit quoi faire au lieu d'un bouton sans effet
     if (!mobile) { const b = $("secours112"); b.removeAttribute("href"); b.textContent = "Compose le 112 sur un téléphone"; }
     $("coord").textContent = geo(p.a, p.o);
-    $("fraicheur").textContent = "Position d'il y a " + age(vieux) + (p.b != null ? ", batterie " + p.b + " %" : "");
+    $("fraicheur").textContent = "Position d'il y a " + age(vieux) + (p.e > 0 ? ", à " + p.e + " m près" : "") + (p.b != null ? ", batterie " + p.b + " %" : "");
     $("conseil").textContent = "Essaie d'abord d'appeler " + qui + ". Sans réponse, ou en cas de danger, appelle le 112.";
     const u = p.a + "," + p.o;
     $("yaller").href = /iPhone|iPad|iPod/.test(navigator.userAgent) ? "https://maps.apple.com/?daddr=" + u : "https://www.google.com/maps/dir/?api=1&destination=" + u;
