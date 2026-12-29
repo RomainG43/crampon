@@ -58,6 +58,13 @@ h1,p{margin:0}
   body{flex-direction:row}
   #bas{margin:0;width:340px;max-height:none;border-radius:0;padding-top:16px}
 }
+/* Ordinateur : la carte à gauche, les informations à droite */
+@media (min-width:900px) and (min-height:521px){
+  body{flex-direction:row}
+  #bas{margin:0;width:400px;max-height:none;border-radius:0;padding:28px 24px}
+  #etat{right:auto;left:20px;top:20px;min-width:360px}
+  #centrer{right:20px;bottom:24px}
+}
 </style>
 </head>
 <body>
@@ -70,7 +77,7 @@ h1,p{margin:0}
   <div id="secours" hidden style="display:flex;flex-direction:column;gap:12px">
     <div><p class="doux">Sa position, à donner aux secours</p><p class="fort" id="coord"></p><p class="doux" id="fraicheur"></p></div>
     <p id="conseil"></p>
-    <a class="b rouge" href="tel:112">Appeler le 112</a>
+    <a class="b rouge" id="secours112" href="tel:112">Appeler le 112</a>
     <a class="b" id="yaller" target="_blank" rel="noopener">Y aller avec mon GPS</a>
   </div>
   <p id="info" hidden></p>

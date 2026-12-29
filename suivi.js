@@ -5,6 +5,7 @@ const $ = (id) => document.getElementById(id);
 const code = location.hash.slice(1);
 const ABC = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_";
 const VIEUX = 120_000;
+const mobile = matchMedia("(pointer: coarse)").matches;
 
 function points(s) {
   const n = []; let r = 0, m = 1;
@@ -98,6 +99,8 @@ function afficher() {
   if (halo) { halo.hidden = !(sos || perdu); halo.style.color = sos ? "#c4161c" : "#3a3a3a"; marque.getElement().querySelector("path").setAttribute("fill", perdu && !sos ? "#c9cfcb" : "#ffd400"); }
   $("secours").hidden = !sos; $("secours").style.display = sos ? "flex" : "none";
   if (sos) {
+    // Un ordinateur ne téléphone pas : on dit quoi faire au lieu d'un bouton sans effet
+    if (!mobile) { const b = $("secours112"); b.removeAttribute("href"); b.textContent = "Compose le 112 sur un téléphone"; }
     $("coord").textContent = geo(p.a, p.o);
     $("fraicheur").textContent = "Position d'il y a " + age(vieux) + (p.b != null ? ", batterie " + p.b + " %" : "");
     $("conseil").textContent = "Essaie d'abord d'appeler " + qui + ". Sans réponse, ou en cas de danger, appelle le 112.";
