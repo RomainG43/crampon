@@ -58,6 +58,11 @@ footer{padding:28px 20px calc(28px + env(safe-area-inset-bottom));color:var(--do
 .tete p{max-width:44ch;font-size:1.1rem}
 .tete .b{margin:24px 0 34px;max-width:340px}
 .tete .b.attente{background:#2a5a3e;color:#fff}
+.stores{display:flex;flex-wrap:wrap;gap:12px;margin:24px 0 34px}
+.store{display:flex;align-items:center;gap:12px;min-height:64px;padding:10px 22px 8px 16px;border-radius:18px;background:#0c2116;color:#fff;font-weight:800;font-size:1.15rem;line-height:1.15;text-decoration:none}
+.store small{display:block;font-weight:600;font-size:.85rem;color:#cfe0d3}
+.store svg{width:30px;height:30px;fill:none;stroke:var(--jaune);stroke-width:2;stroke-linecap:round}
+@media (max-width:480px){.stores{gap:10px}.store{flex:1;gap:8px;padding:10px 10px 8px;font-size:1.05rem;white-space:nowrap}}
 .tel{display:block;width:100%;height:auto;border:8px solid #0c2116;border-bottom:0;border-radius:26px 26px 0 0}
 .themes{position:sticky;top:0;z-index:3;background:#fff;border-bottom:2px solid var(--mousse)}
 .themes div{max-width:1080px;margin:0 auto;padding:10px 20px;display:flex;gap:8px;overflow-x:auto}
@@ -118,7 +123,10 @@ footer{padding:28px 20px calc(28px + env(safe-area-inset-bottom));color:var(--do
     <div class="marque"><img src="icone.png" alt="">Crampon</div>
     <h1>Le GPS qui préfère les chemins</h1>
     <p>Dis combien de kilomètres et de quel côté partir : Crampon trace la boucle et te guide, en quad, en SSV, en moto, en 4x4, à vélo ou à pied.</p>
-    <a class="b fort" id="installer2"></a>
+    <div class="stores">
+      <a class="store" id="sur-iphone"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M10 5h4"/></svg><span><small>iPhone</small>App Store</span></a>
+      <a class="store" id="sur-android"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 19h2"/></svg><span><small>Android</small>Google Play</span></a>
+    </div>
     <img class="tel" src="ecran-conduite.jpg" width="1200" height="540" alt="Navigation plein écran : la carte en relief, le tracé en rose, le prochain virage à 180 mètres">
   </div></div>
   <nav class="themes" aria-label="Thèmes"><div><a href="#preparer">Préparer</a><a href="#naviguer">Naviguer</a><a href="#rassurer">Rassurer</a><a href="#partager">Partager</a></div></nav>
@@ -326,7 +334,7 @@ $("ecrire").href = "mailto:" + ["romaingibus", "gmail.com"].join("@") + "?subjec
 // Thèmes de l'accueil : à ne pas confondre avec un trajet, un groupe ou un ami, qui passent aussi par le #
 const THEMES = ["", "preparer", "naviguer", "rassurer", "partager"];
 const hash = location.hash.slice(1), CODE = /^[0-9A-Za-z]{12}$/;
-function accueil(abime) { $("accueil").hidden = false; $("abime").hidden = !abime; boutonStore($("installer2")); if (hash && THEMES.includes(hash)) $(hash).scrollIntoView(); }
+function accueil(abime) { $("accueil").hidden = false; $("abime").hidden = !abime; if (APPSTORE) $("sur-iphone").href = APPSTORE; if (PUBLIEE) $("sur-android").href = STORE; if (hash && THEMES.includes(hash)) $(hash).scrollIntoView(); }
 (async () => {
   if (hash[0] === "G" && CODE.test(hash.slice(1))) return inviter(hash.slice(1));
   if (hash[0] === "A" && hash[13] === "." && CODE.test(hash.slice(1, 13))) {
