@@ -281,6 +281,15 @@ function ajouterAmi(code, nom) {
   $("mabsent").hidden = !new URLSearchParams(location.search).has("absent");
 }
 
+function recevoirLieux(h, code, n) {
+  document.title = "Tes lieux dans Crampon";
+  message(n > 1 ? "Tes " + n + " lieux sont prêts" : "Ton lieu est prêt", android ? "Ouvre Crampon pour les garder sur ce téléphone." : "Scanne ce code avec le téléphone où Crampon est installée.");
+  if (!android) return;
+  $("rejoindre").textContent = "Ouvrir dans Crampon";
+  $("rejoindre").href = versAppli("boucle?" + h, code); $("rejoindre").hidden = false;
+  $("mabsent").hidden = !new URLSearchParams(location.search).has("absent");
+}
+
 function montrerTrajet(t, hash, court) {
   document.title = t.nom + " sur Crampon";
   $("trajet").hidden = false;
@@ -353,6 +362,9 @@ function accueil(abime) { $("accueil").hidden = false; $("abime").hidden = !abim
   if (CODE.test(hash)) {
     try {
       const h = await chercher(hash), t = h && lire(h);
+      // « Mes lieux » préparés sur l'ordinateur, sans trajet (à partir de la version 65 de l'appli)
+      const lieux = h && !t && new URLSearchParams(h).get("l");
+      if (lieux) return recevoirLieux(h, hash, lieux.split("~").length);
       if (t) montrerTrajet(t, h, hash); else message("Ce trajet n'existe plus", "Il a été effacé, ou le lien est incomplet. Demande qu'on te le renvoie.");
     } catch { message("Impossible de charger le trajet", "Vérifie ta connexion, puis recharge la page."); }
     return;
