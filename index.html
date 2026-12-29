@@ -88,6 +88,13 @@ footer{padding:28px 20px calc(28px + env(safe-area-inset-bottom));color:var(--do
   .duo h2{grid-column:1/-1}
   .theme:nth-of-type(even) .ecrans{order:2}
 }
+/* La page de création est faite pour un écran large : sur un téléphone, on s'envoie l'adresse */
+.surpc{display:none}
+.surpc .b{max-width:440px}
+.tete .surpc .b{margin:0 0 34px;max-width:440px}
+.surtel{display:grid;gap:14px}
+.surtel b{color:var(--encre);white-space:nowrap}
+@media (min-width:861px){.surpc{display:block}.surtel{display:none}}
 @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 </style>
 </head>
@@ -131,6 +138,7 @@ footer{padding:28px 20px calc(28px + env(safe-area-inset-bottom));color:var(--do
       <a class="store" id="sur-iphone"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M10 5h4"/></svg><span><small>iPhone</small>App Store</span></a>
       <a class="store" id="sur-android"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 19h2"/></svg><span><small>Android</small>Google Play</span></a>
     </div>
+    <p class="surpc"><a class="b fort" href="https://crampongps.com/pc">Préparer une sortie sur cet ordinateur</a></p>
     <img class="tel" src="ecran-conduite.jpg" width="1200" height="540" alt="Navigation plein écran : la carte en relief, le tracé en rose, le prochain virage à 180 mètres">
   </div></div>
   <nav class="themes" aria-label="Thèmes"><div><a href="#preparer">Préparer</a><a href="#naviguer">Naviguer</a><a href="#rassurer">Rassurer</a><a href="#partager">Partager</a></div></nav>
@@ -149,6 +157,18 @@ footer{padding:28px 20px calc(28px + env(safe-area-inset-bottom));color:var(--do
       <div><h3>Sur plusieurs jours</h3><p>Assemble tes étapes, lance-les l'une après l'autre et envoie l'itinéraire entier au groupe.</p></div>
       <div><h3>Tes lieux à toi</h3><p>Garde un point de vue ou un coin pique-nique sur ta carte, et fais-y passer ta prochaine sortie. Ils restent privés.</p></div>
     </div>
+  </div></section>
+  <section class="theme" id="ordinateur"><div class="large">
+    <h2>Prépare en grand, roule avec ton téléphone</h2>
+    <img src="ecran-ordinateur.jpg" width="1512" height="732" loading="lazy" alt="Crampon sur ordinateur : une boucle de 42,6 km sur la carte, avec son dénivelé et sa part de bitume">
+    <div class="points">
+      <div><h3>Tout se fait sur l'ordinateur</h3><p>Boucle, A vers B ou point par point : le tracé suit les mêmes chemins que dans l'appli, et tu le modifies à la souris.</p></div>
+      <div><h3>Un code à scanner, et c'est dans ta poche</h3><p>Vise l'écran avec ton téléphone : le trajet s'ouvre dans Crampon, prêt à partir.</p></div>
+      <div><h3>Le roadbook à côté de la carte</h3><p>Ajoute tes notes, gué, danger ou ravito, sur le tracé. Elles partent avec lui.</p></div>
+      <div><h3>Sans compte, rien à installer</h3><p>Ouvre la page et trace. Tu peux aussi partir d'un fichier GPX.</p></div>
+    </div>
+    <p class="surpc"><a class="b fort" href="https://crampongps.com/pc">Préparer une sortie</a></p>
+    <div class="surtel"><p>À ouvrir sur ton ordinateur : <b>crampongps.com/pc</b></p><button class="b fort" id="adresse-pc" type="button">M'envoyer l'adresse</button></div>
   </div></section>
   <section class="theme" id="naviguer"><div class="duo">
     <h2>Garde les yeux sur le chemin</h2>
@@ -203,6 +223,11 @@ const APPSTORE = "";
 // Dernière version disponible. Les blocs « data-depuis » d'une version plus récente restent cachés.
 const VERSION = 63;
 for (const e of document.querySelectorAll("[data-depuis]")) e.hidden = Number(e.dataset.depuis) > VERSION;
+
+$("adresse-pc").onclick = async () => {
+  const url = "https://crampongps.com/pc";
+  try { if (navigator.share) await navigator.share({ title: "Crampon sur ordinateur", url }); else { await navigator.clipboard.writeText(url); $("adresse-pc").textContent = "Adresse copiée"; } } catch { /* partage refermé */ }
+};
 
 // ---- Même format que RouteLink.kt dans l'appli
 const ABC = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_";
