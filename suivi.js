@@ -29,6 +29,8 @@ const geo = (a, o) => Math.abs(a).toLocaleString("fr-FR", { minimumFractionDigit
 
 // ---- Ce que l'on sait
 let ecart = 0, fin = 0, p = null, prevu = [], morceaux = [], coupe = 0, fini = false, attente = false, alerteVue = 0;
+// Ma réponse à l'alerte en cours : { r, etat: "envoi" | "recu" | "garde" | "echec" }
+let reponse = null;
 const maintenant = () => Date.now() + ecart;
 const nom = () => p?.n || "";
 
@@ -61,7 +63,7 @@ function dessiner() {
   const fait = morceaux.flat();
   if (p && fait.length) fait.push([p.o, p.a]);
   map.getSource("prevu").setData(trait(prevu)); map.getSource("fait").setData(trait(fait));
-  $("legende").hidden = p?.s > 0 || !(fait.length && prevu.length);
+  $("legende").hidden = p?.s > 0 || p?.z > 0 || !(fait.length && prevu.length);
   if (!p) return;
   if (!marque) {
     const e = document.createElement("div");
@@ -76,44 +78,59 @@ function cadrer(vite) {
   const o = { center: [p.o, p.a], zoom: premiere ? 14 : map.getZoom(), offset: [0, 30] };
   if (vite) map.jumpTo(o); else map.easeTo({ ...o, duration: matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 900 });
 }
+// ---- Répondre à une panne ou à un SOS : deux mots possibles, et rien d'autre (le serveur refuse le reste)
+function repondre(r) {
+  const moi = (reponse = { r, etat: "envoi" });
+  try { if (ws?.readyState !== 1) throw 0; ws.send("o:" + r); } catch { moi.etat = "echec"; }
+  setTimeout(() => { if (moi === reponse && moi.etat === "envoi") { moi.etat = "echec"; afficher(); } }, 6000);
+  afficher();
+}
+$("arrive").onclick = () => repondre("arrive");
+$("vu").onclick = () => repondre("vu");
 $("centrer").onclick = () => { suivre = true; $("centrer").hidden = true; cadrer(); };
 
 // ---- Textes
 function afficher() {
   if (fini) return;
-  const e = $("etat"), t = maintenant(), vieux = p ? t - p.at + (p.g || 0) * 1000 : 0, perdu = p && vieux > VIEUX, sos = p?.s > 0, sansGps = perdu && t - p.at < VIEUX;
+  const e = $("etat"), t = maintenant(), vieux = p ? t - p.at + (p.g || 0) * 1000 : 0, perdu = p && vieux > VIEUX, sos = p?.s > 0, panne = !sos && p?.z > 0, alerte = sos || panne, sansGps = perdu && t - p.at < VIEUX;
   const qui = nom() || "Ton proche";
   let titre, sous;
   if (coupe && Date.now() - coupe > 8000) { titre = "Ta connexion est coupée"; sous = p ? "Dernière position reçue il y a " + age(vieux) + ". Nouvel essai…" : "Vérifie ton réseau. Nouvel essai…"; }
   else if (!p) { titre = attente ? "En attente du téléphone" : "Connexion…"; sous = attente ? "La carte s'affichera dès que son téléphone aura du réseau." : ""; }
   else if (sos) { titre = nom() ? nom() + " a besoin d'aide" : "Besoin d'aide"; sous = "SOS envoyé à " + heure(p.s); }
+  else if (panne) { titre = nom() ? nom() + " est en panne" : "En panne"; sous = (p.zt ? p.zt + ". " : "") + (nom() ? nom() + " va bien" : "Personne n'est blessé") + ". Signalé à " + heure(p.z); }
   else if (perdu) { titre = "Vu ici il y a " + age(vieux); sous = sansGps ? "Son téléphone ne capte plus le GPS" : "Plus de réseau depuis " + heure(p.at - ecart); }
   else { titre = nom() ? nom() + (p.d ? " est en route" : " se prépare") : "Sortie en cours"; sous = "Position reçue il y a " + age(vieux); }
   if ($("titre").textContent !== titre) $("titre").textContent = titre;
   $("sous").textContent = sous;
-  e.className = sos ? "sos" : perdu || coupe && Date.now() - coupe > 8000 ? "vieux" : "";
-  document.title = (sos ? "SOS : " : "") + titre + ", Crampon";
+  e.className = sos ? "sos" : panne ? "panne" : perdu || coupe && Date.now() - coupe > 8000 ? "vieux" : "";
+  document.title = (sos ? "SOS : " : panne ? "Panne : " : "") + titre + ", Crampon";
   $("bas").hidden = !p;
   if (!p) return;
   const halo = marque?.getElement().querySelector(".halo");
-  if (halo) { halo.hidden = !(sos || perdu); halo.style.color = sos ? "#c4161c" : "#3a3a3a"; marque.getElement().querySelector("path").setAttribute("fill", perdu && !sos ? "#c9cfcb" : "#ffd400"); }
-  $("secours").hidden = !sos; $("secours").style.display = sos ? "flex" : "none";
-  if (sos) {
+  if (halo) { halo.hidden = !(alerte || perdu); halo.style.color = sos ? "#c4161c" : panne ? "#f59a00" : "#3a3a3a"; marque.getElement().querySelector("path").setAttribute("fill", perdu && !alerte ? "#c9cfcb" : "#ffd400"); }
+  $("secours").hidden = !alerte; $("secours").style.display = alerte ? "flex" : "none";
+  if (alerte) {
+    $("pourqui").textContent = sos ? "Sa position, à donner aux secours" : "Sa position";
+    $("secours112").hidden = !sos;
     // Un ordinateur ne téléphone pas : on dit quoi faire au lieu d'un bouton sans effet
     if (!mobile) { const b = $("secours112"); b.removeAttribute("href"); b.textContent = "Compose le 112 sur un téléphone"; }
     $("coord").textContent = geo(p.a, p.o);
     $("fraicheur").textContent = "Position d'il y a " + age(vieux) + (p.e > 0 ? ", à " + p.e + " m près" : "") + (p.b != null ? ", batterie " + p.b + " %" : "");
-    $("conseil").textContent = "Essaie d'abord d'appeler " + qui + ". Sans réponse, ou en cas de danger, appelle le 112.";
+    $("conseil").textContent = panne ? "Appelle " + qui + " pour savoir ce qu'il faut : remorque, outils, essence." : "Essaie d'abord d'appeler " + qui + ". Sans réponse, ou en cas de danger, appelle le 112.";
     const u = p.a + "," + p.o;
     $("yaller").href = /iPhone|iPad|iPod/.test(navigator.userAgent) ? "https://maps.apple.com/?daddr=" + u : "https://www.google.com/maps/dir/?api=1&destination=" + u;
   }
-  const rassure = !sos && p.y > 0;
-  $("info").hidden = !(rassure || (perdu && !sos));
-  $("info").textContent = rassure ? "Fausse alerte : " + qui + " a signalé à " + heure(p.y) + " que tout va bien." : sansGps ? "Son téléphone a du réseau, mais pas sa position : il est peut-être à l'abri, ou dans un sac. La carte montre le dernier endroit connu." : "C'est fréquent en forêt et en montagne. La carte montre le dernier endroit connu et se met à jour dès que le téléphone retrouve du réseau.";
+  for (const r of ["arrive", "vu"]) $(r).setAttribute("aria-pressed", String(reponse?.r === r && reponse.etat !== "echec"));
+  $("repondu").hidden = !(alerte && reponse);
+  if (reponse) $("repondu").textContent = { envoi: "Envoi…", recu: "C'est envoyé sur le téléphone de " + qui + ".", garde: "C'est noté : " + qui + " le verra dès que son téléphone aura du réseau.", echec: "Pas envoyé. Vérifie ton réseau et réessaie." }[reponse.etat];
+  const rassure = !alerte && p.y > 0;
+  $("info").hidden = !(rassure || (perdu && !alerte));
+  $("info").textContent = rassure && p.yr ? "C'est réparé : " + qui + " l'a signalé à " + heure(p.y) + "." : rassure ? "Fausse alerte : " + qui + " a signalé à " + heure(p.y) + " que tout va bien." : sansGps ? "Son téléphone a du réseau, mais pas sa position : il est peut-être à l'abri, ou dans un sac. La carte montre le dernier endroit connu." : "C'est fréquent en forêt et en montagne. La carte montre le dernier endroit connu et se met à jour dès que le téléphone retrouve du réseau.";
   const cases = [perdu ? [heure(p.at - ecart - (p.g || 0) * 1000), "Dernier point"] : [Math.round(p.v || 0) + " km/h", "Vitesse"], p.r != null ? [km(p.r), "Restants"] : [km(p.k || 0), "Parcourus"], [p.b != null ? p.b + " %" : "?", "Batterie"]];
-  $("cases").hidden = sos;
+  $("cases").hidden = alerte;
   $("cases").replaceChildren(...cases.map(([a, b]) => { const d = document.createElement("div"), x = document.createElement("b"), y = document.createElement("span"); x.textContent = a; y.textContent = b; d.append(x, y); return d; }));
-  $("fin").hidden = sos; if (sos) $("legende").hidden = true;
+  $("fin").hidden = alerte; if (alerte) $("legende").hidden = true;
   $("fin").textContent = (p.d ? "Parti à " + heure(p.d) + ". " : "") + "Ce suivi s'arrête à " + heure(fin - ecart) + ", ou avant si " + (nom() || "ton proche") + " l'arrête.";
 }
 function voile(titre, texte) { fini = true; $("voile").hidden = false; $("vtitre").textContent = titre; $("vtexte").textContent = texte; document.title = titre + ", Crampon"; }
@@ -136,9 +153,13 @@ async function recu(m) {
   else if (m.t === "p") {
     const j = JSON.parse((await clair(m.d)) || "null");
     if (!j || !(Math.abs(j.a) <= 85 && Math.abs(j.o) <= 180)) return;
-    p = { ...j, n: String(j.n || "").replace(/\p{Cc}/gu, "").trim().slice(0, 20), at: m.at };
-    if (p.s > 0 && p.s !== alerteVue) { alerteVue = p.s; suivre = true; navigator.vibrate?.([400, 200, 400, 200, 400]); }
-  } else if (m.t === "fin") { const d = m.d && JSON.parse((await clair(m.d)) || "null"); if (d) d.n = String(d.n || "").slice(0, 20); ws.onclose = null; return terminer(d); }
+    p = { ...j, n: String(j.n || "").replace(/\p{Cc}/gu, "").trim().slice(0, 20), zt: String(j.zt || "").replace(/\p{Cc}/gu, "").trim().slice(0, 40), at: m.at };
+    const a = p.s > 0 ? p.s : p.z > 0 ? p.z : 0;
+    if (a !== alerteVue) reponse = null;
+    if (!a) alerteVue = 0;
+    if (a && a !== alerteVue) { alerteVue = a; suivre = true; navigator.vibrate?.([400, 200, 400, 200, 400]); }
+  } else if (m.t === "o") { if (reponse?.r === m.r) reponse.etat = m.recu ? "recu" : "garde"; }
+  else if (m.t === "fin") { const d = m.d && JSON.parse((await clair(m.d)) || "null"); if (d) d.n = String(d.n || "").slice(0, 20); ws.onclose = null; return terminer(d); }
   dessiner(); afficher();
 }
 async function connecter() {

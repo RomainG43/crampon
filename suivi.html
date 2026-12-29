@@ -30,6 +30,7 @@ h1,p{margin:0}
 #etat h1{font-weight:800;font-size:1.45rem;line-height:1.2;overflow-wrap:anywhere}
 #etat.vieux{background:#ffe48a}
 #etat.sos{background:var(--rouge);color:#fff}
+#etat.panne{background:#f59a00;color:var(--encre)}
 #centrer{position:absolute;z-index:2;right:14px;bottom:42px;width:56px;height:56px;border:0;border-radius:28px;background:#fff;box-shadow:0 2px 8px #0004;cursor:pointer;display:grid;place-items:center}
 #bas{position:relative;z-index:2;margin-top:-22px;border-radius:26px 26px 0 0;background:#fff;padding:20px 16px calc(14px + env(safe-area-inset-bottom));max-height:62%;overflow-y:auto}
 #bas>div{max-width:560px;margin:auto;display:flex;flex-direction:column;gap:12px}
@@ -42,7 +43,11 @@ h1,p{margin:0}
 .legende i{width:30px;height:10px;border-radius:5px;border:2px solid #111}
 .fort{font-weight:800;font-size:1.6rem;line-height:1.25}
 .b{display:flex;align-items:center;justify-content:center;gap:12px;min-height:60px;padding:4px 14px 0;border-radius:18px;font-weight:800;font-size:1.15rem;text-decoration:none;background:#e1eada;color:var(--encre)}
+.b{border:0;font-family:inherit;cursor:pointer;width:100%}
 .b.rouge{background:var(--rouge);color:#fff}
+.b.sapin{background:var(--sapin);color:#fff}
+.b[aria-pressed=true]{box-shadow:inset 0 0 0 4px #ffd400}
+.deux{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
 .pied{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:10px;border-top:1px solid #cbd8c4}
 .pied a{min-height:44px;display:flex;align-items:center;font-weight:800;color:#1f6b42}
 :focus-visible{outline:3px solid var(--sapin);outline-offset:3px}
@@ -75,9 +80,11 @@ h1,p{margin:0}
 </div>
 <div id="bas" hidden><div>
   <div id="secours" hidden style="display:flex;flex-direction:column;gap:12px">
-    <div><p class="doux">Sa position, à donner aux secours</p><p class="fort" id="coord"></p><p class="doux" id="fraicheur"></p></div>
+    <div><p class="doux" id="pourqui">Sa position, à donner aux secours</p><p class="fort" id="coord"></p><p class="doux" id="fraicheur"></p></div>
     <p id="conseil"></p>
     <a class="b rouge" id="secours112" href="tel:112">Appeler le 112</a>
+    <div class="deux"><button class="b sapin" id="arrive" aria-pressed="false">J'arrive</button><button class="b" id="vu" aria-pressed="false">J'ai vu</button></div>
+    <p id="repondu" role="status" hidden></p>
     <a class="b" id="yaller" target="_blank" rel="noopener">Y aller avec mon GPS</a>
   </div>
   <p id="info" hidden></p>
