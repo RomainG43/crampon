@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Crampon, le GPS des chemins pour quad, moto, 4x4 et VTT</title>
-<meta name="description" content="Boucles à la demande, guidage virage par virage et vigilance sur les chemins privés. Pour le quad, la moto, le 4x4 et le VTT.">
+<title>Crampon, le GPS des chemins : quad, moto, 4x4, vélo, à pied</title>
+<meta name="description" content="Boucles à la demande, guidage virage par virage, roadbook, même sans réseau. En quad, en moto, en 4x4, à vélo ou à pied. Bientôt sur Android et iPhone.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="On te partage un trajet sur Crampon">
-<meta property="og:description" content="Ouvre le lien pour voir le tracé, les kilomètres et le dénivelé.">
+<meta property="og:title" content="Crampon, le GPS des chemins">
+<meta property="og:description" content="Des boucles sur mesure et un guidage qui marche sans réseau. En quad, en moto, en 4x4, à vélo ou à pied.">
 <meta property="og:image" content="https://romaing43.github.io/crampon/apercu.png">
 <meta property="og:url" content="https://romaing43.github.io/crampon/">
 <meta property="og:locale" content="fr_FR">
@@ -59,10 +59,27 @@ footer{padding:28px 20px calc(28px + env(safe-area-inset-bottom));color:var(--do
 .tete .b{margin:24px 0 34px;max-width:340px}
 .tete .b.attente{background:#2a5a3e;color:#fff}
 .tel{display:block;width:100%;height:auto;border:8px solid #0c2116;border-bottom:0;border-radius:26px 26px 0 0}
-.points{padding:44px 20px 12px;display:grid;gap:30px}
-.points p{color:var(--doux);margin-top:4px;text-wrap:pretty}
-.points img{width:100%;height:auto;border-radius:20px;display:block}
-@media (min-width:760px){.points{grid-template-columns:1fr 1fr;column-gap:48px}.points img{grid-column:1/-1}}
+.themes{position:sticky;top:0;z-index:3;background:#fff;border-bottom:2px solid var(--mousse)}
+.themes div{max-width:1080px;margin:0 auto;padding:10px 20px;display:flex;gap:8px;overflow-x:auto}
+.themes a{flex:none;display:flex;align-items:center;min-height:48px;padding:4px 18px 0;border-radius:14px;background:var(--mousse);color:var(--encre);font-weight:800;text-decoration:none}
+@media (max-width:480px){.themes div{gap:6px;padding:8px 12px}.themes a{flex:1 0 auto;justify-content:center;padding:4px 9px 0;font-size:1rem}}
+.theme{padding:52px 20px;scroll-margin-top:68px}
+.theme:nth-of-type(even){background:var(--mousse)}
+.theme>div{max-width:1040px;margin:0 auto;display:grid;gap:30px}
+.theme h2{font-size:clamp(1.7rem,6vw,2.4rem);line-height:1.15}
+.theme h3{margin:0;font-weight:800;font-size:1.25rem;line-height:1.25}
+.theme p{color:var(--doux);margin-top:4px;text-wrap:pretty}
+.points{display:grid;gap:26px}
+.theme img{width:100%;height:auto;border-radius:20px;display:block;border:1px solid var(--bouton)}
+.ecrans{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-self:start}
+@media (min-width:760px){
+  .theme{padding:76px 20px}
+  .large .points{grid-template-columns:1fr 1fr;gap:30px 48px}
+  .duo{grid-template-columns:1fr 1fr;column-gap:56px!important;align-items:center}
+  .duo h2{grid-column:1/-1}
+  .theme:nth-of-type(even) .ecrans{order:2}
+}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 </style>
 </head>
 <body>
@@ -100,28 +117,75 @@ footer{padding:28px 20px calc(28px + env(safe-area-inset-bottom));color:var(--do
     <p class="alerte" id="abime" hidden style="background:#2a5a3e">Ce lien est incomplet : demande qu'on te le renvoie.</p>
     <div class="marque"><img src="icone.png" alt="">Crampon</div>
     <h1>Le GPS qui préfère les chemins</h1>
-    <p>Dis combien de kilomètres et de quel côté partir : Crampon trace la boucle et te guide, en quad, en moto, en 4x4 ou en VTT.</p>
+    <p>Dis combien de kilomètres et de quel côté partir : Crampon trace la boucle et te guide, en quad, en SSV, en moto, en 4x4, à vélo ou à pied.</p>
     <a class="b fort" id="installer2"></a>
-    <img class="tel" src="ecran-conduite.jpg" width="1200" height="540" alt="Écran de conduite : carte en relief, prochain virage à 180 mètres, 34 km/h">
+    <img class="tel" src="ecran-conduite.jpg" width="1200" height="540" alt="Navigation plein écran : la carte en relief, le tracé en rose, le prochain virage à 180 mètres">
   </div></div>
-  <div class="points">
-    <div><h2>Les chemins privés, signalés</h2><p>Le tracé est comparé au cadastre et aux données de l'IGN. Les passages douteux s'affichent en orange, et tu peux les éviter.</p></div>
-    <div><h2>Sans réseau, tu restes guidé</h2><p>Garde la carte et les données de ton coin sur le téléphone : itinéraires et détours se calculent même au fond des bois.</p></div>
-    <img src="ecran-boucle.jpg" width="1200" height="540" loading="lazy" alt="Écran de préparation d'une boucle de 30 km, avec le choix de la direction sur la carte">
-    <div><h2>Un passage bloqué ? Un détour</h2><p>Une barrière, un arbre en travers : tu le signales d'un appui, Crampon trouve un autre chemin et prévient les autres pilotes.</p></div>
-    <div><h2>Ensemble, sans se perdre</h2><p>Envoie un lien à tes amis : vous vous voyez en direct sur la carte, le temps de la sortie.</p></div>
-    <div><h2>Tes sorties restent à toi</h2><p>Pas de compte, pas de publicité. Tes trajets restent sur ton téléphone tant que tu ne les partages pas.</p></div>
-  </div>
+  <nav class="themes" aria-label="Thèmes"><div><a href="#preparer">Préparer</a><a href="#naviguer">Naviguer</a><a href="#rassurer">Rassurer</a><a href="#partager">Partager</a></div></nav>
+  <section class="theme" id="preparer"><div class="large">
+    <h2>Dis une distance, tu as ta boucle</h2>
+    <img src="ecran-boucle.jpg" width="1200" height="540" loading="lazy" alt="Préparation d'une boucle de 30 km, avec le choix de la direction sur la carte">
+    <div class="points">
+      <div><h3>À moteur, à vélo ou à pied</h3><p>Quad, SSV, moto, 4x4, VTT, gravel, rando ou trail : les chemins proposés changent avec ton activité. À pied, les boucles commencent à 5 km.</p></div>
+      <div><h3>Le tracé te plaît presque ?</h3><p>Tire-le du doigt vers un autre chemin. Tu peux aussi choisir où passer, et quelle zone éviter.</p></div>
+      <div><h3>Sur plusieurs jours</h3><p>Assemble tes étapes, lance-les l'une après l'autre et envoie l'itinéraire entier au groupe.</p></div>
+      <div><h3>Tes lieux à toi</h3><p>Garde un point de vue ou un coin pique-nique sur ta carte, et fais-y passer ta prochaine sortie. Ils restent privés.</p></div>
+      <div data-depuis="62"><h3>Une carte pour chercher</h3><p>Les chemins se voient de plus loin quand tu dézoomes, et tu peux afficher les stations-service.</p></div>
+    </div>
+  </div></section>
+  <section class="theme" id="naviguer"><div class="duo">
+    <h2>Garde les yeux sur le chemin</h2>
+    <div class="ecrans">
+      <img src="ecran-guidage.jpg" width="540" height="1170" loading="lazy" alt="Navigation plein écran : la carte, le tracé en rose, le prochain virage et la vitesse">
+      <img src="ecran-roadbook.jpg" width="540" height="1170" loading="lazy" alt="Vue roadbook : les prochains croisements, case par case">
+    </div>
+    <div class="points">
+      <div><h3>Rien que la carte</h3><p>En plein écran, il reste la carte, le prochain virage et ta vitesse. La nuit, les couleurs changent toutes seules.</p></div>
+      <div><h3>Une vraie vue roadbook</h3><p>Les croisements défilent case par case, avec les distances. Un appui long, et tu ajoutes ta note.</p></div>
+      <div><h3>Annoncé avant d'y être</h3><p>Danger, gué, ravito, point de vue : tes notes s'affichent 200 m avant.</p></div>
+    </div>
+  </div></section>
+  <section class="theme" id="rassurer"><div class="duo">
+    <h2>Pars l'esprit tranquille</h2>
+    <div class="ecrans">
+      <img src="ecran-trace.jpg" width="540" height="1170" loading="lazy" alt="Une boucle calculée : 90 % de piste, et les kilomètres douteux signalés">
+      <img src="ecran-note.jpg" width="540" height="1170" loading="lazy" alt="Une note annoncée en route : gué dans 180 mètres, passe à droite">
+    </div>
+    <div class="points">
+      <div data-depuis="63"><h3>Base arrière : tes proches te suivent</h3><p>Ils voient ta sortie sur une page web, sans installer l'appli. En cas de pépin, un appui long prépare le SMS avec ta position.</p></div>
+      <div><h3>Sans réseau, tu restes guidé</h3><p>Télécharge ton coin avant de partir : itinéraires et détours se calculent même au fond des bois.</p></div>
+      <div><h3>Un passage bloqué ? Un détour</h3><p>Une barrière, un arbre en travers : tu le signales, Crampon trouve un autre chemin et prévient les autres.</p></div>
+      <div><h3>Les chemins privés, signalés</h3><p>Le tracé est comparé au cadastre et aux données de l'IGN. Les passages douteux s'affichent en orange, et tu peux les éviter.</p></div>
+      <div><h3>Tes sorties restent à toi</h3><p>Pas de compte, pas de publicité. Tes trajets restent sur ton téléphone tant que tu ne les partages pas.</p></div>
+    </div>
+  </div></section>
+  <section class="theme" id="partager"><div class="duo">
+    <h2>À plusieurs, c'est mieux</h2>
+    <div class="ecrans">
+      <img src="ecran-amis.jpg" width="540" height="1170" loading="lazy" alt="Choix des amis à inviter pour une sortie">
+      <img src="ecran-etapes.jpg" width="540" height="1170" loading="lazy" alt="Un itinéraire de trois étapes, 102,5 km">
+    </div>
+    <div class="points">
+      <div><h3>Ensemble, sans se perdre</h3><p>Invite tes amis : vous vous voyez en direct sur la carte, le temps de la sortie.</p></div>
+      <div><h3>Un lien, et c'est parti</h3><p>Envoie ta boucle : on voit le tracé et les kilomètres sans installer l'appli, et on peut récupérer le GPX.</p></div>
+      <div><h3>Le film de ta sortie</h3><p>De retour, revois ta trace en 3D et partage la vidéo.</p></div>
+    </div>
+  </div></section>
 </main>
 
-<footer><a href="confidentialite.html">Confidentialité</a><br>Crampon est éditée par Romain Gibert. Une question, un problème ? <a href="mailto:romaingibus@gmail.com">romaingibus@gmail.com</a></footer>
+<footer><a href="confidentialite.html">Confidentialité</a><br>Crampon est éditée par Romain Gibert. Une question, un problème ? <a id="ecrire" href="#">Écris-moi</a></footer>
 
 <script>
 // Le jour où Crampon est ouverte à tous sur le Play Store : passer à true.
 const PUBLIEE = false;
 const STORE = "https://play.google.com/store/apps/details?id=fr.crampon.app";
 const $ = id => document.getElementById(id);
-const android = /Android/i.test(navigator.userAgent);
+const android = /Android/i.test(navigator.userAgent), iphone = /iPhone|iPod/i.test(navigator.userAgent);
+// Le jour où Crampon est sur l'App Store : mettre ici l'adresse de sa fiche.
+const APPSTORE = "";
+// Dernière version disponible. Les blocs « data-depuis » d'une version plus récente restent cachés.
+const VERSION = 61;
+for (const e of document.querySelectorAll("[data-depuis]")) e.hidden = Number(e.dataset.depuis) > VERSION;
 
 // ---- Même format que RouteLink.kt dans l'appli
 const ABC = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_";
@@ -143,16 +207,19 @@ function lire(hash) {
   if (pts.some(p => !(Math.abs(p[1]) <= 85 && Math.abs(p[0]) <= 180))) return null;
   const nb = (k, max) => { const v = f.has(k) ? Number(f.get(k)) : NaN; return v >= 0 && v <= max ? v : null; };
   return { pts, nom: (f.get("n") || "Trajet").slice(0, 80), de: (f.get("p") || "").slice(0, 30), boucle: f.get("k") === "L",
-    vehicule: { QUAD: "en quad", MOTO: "à moto", VTT: "à VTT", SSV: "en SSV", QUATRE_QUATRE: "en 4x4" }[f.get("m")] || "",
+    vehicule: { QUAD: "en quad", MOTO: "à moto", VTT: "à VTT", SSV: "en SSV", GRAVEL: "en gravel", RANDO: "à pied", TRAIL: "en trail à pied", QUATRE_QUATRE: "en 4x4" }[f.get("m")] || "",
     d: nb("d", 5e6), a: nb("a", 1e5), b: nb("b", 100), t: nb("t", 1e6), sortie: f.get("k") === "R" };
 }
 const fr = (v, n = 0) => v.toLocaleString("fr-FR", { maximumFractionDigits: n, minimumFractionDigits: n });
 
 function boutonStore(el, donnees) {
-  if (PUBLIEE) {
+  const bientot = t => { el.textContent = t; el.classList.add("attente"); el.classList.remove("fort"); };
+  if (iphone) {
+    if (APPSTORE) { el.textContent = "Installer Crampon"; el.href = APPSTORE; } else bientot("Bientôt sur iPhone");
+  } else if (PUBLIEE) {
     el.textContent = "Installer Crampon";
     el.href = STORE + (donnees ? "&referrer=" + encodeURIComponent(donnees) : "");
-  } else { el.textContent = "Bientôt sur le Play Store"; el.classList.add("attente"); el.classList.remove("fort"); }
+  } else bientot(android ? "Bientôt sur le Play Store" : "Bientôt sur Android et iPhone");
 }
 
 // ---- Lien court : même calcul que SecretCode.kt. Le code reste dans le navigateur, le serveur ne voit que du texte chiffré.
@@ -175,9 +242,9 @@ function message(titre, texte) {
 }
 function inviter(code) {
   document.title = "Sortie en groupe sur Crampon";
-  message("On roule ensemble ?", android
-    ? "Rejoins la sortie pour voir les autres pilotes en direct sur la carte. Ils verront aussi ta position, jusqu'à ce que tu quittes le groupe."
-    : "Ouvre ce lien sur ton téléphone Android pour voir les autres pilotes en direct sur la carte.");
+  message("Une sortie ensemble ?", android
+    ? "Rejoins la sortie pour voir les autres en direct sur la carte. Ils verront aussi ta position, jusqu'à ce que tu quittes le groupe."
+    : "Ouvre ce lien sur un téléphone Android pour voir les autres en direct sur la carte. La version iPhone arrive bientôt.");
   if (!android) return;
   $("rejoindre").href = versAppli("groupe?c=" + code, "G" + code); $("rejoindre").hidden = false;
   $("installer3").hidden = false; boutonStore($("installer3"));
@@ -186,9 +253,9 @@ function inviter(code) {
 
 function ajouterAmi(code, nom) {
   document.title = nom + " sur Crampon";
-  message(nom + " veut rouler avec toi", android
-    ? "Ajoute " + nom + " à tes amis dans Crampon : vous pourrez vous inviter à rouler sans vous renvoyer de lien."
-    : "Ouvre ce lien sur ton téléphone Android pour ajouter " + nom + " à tes amis dans Crampon.");
+  message(nom + " t'invite sur Crampon", android
+    ? "Ajoute " + nom + " à tes amis dans Crampon : vous pourrez vous inviter à une sortie sans vous renvoyer de lien."
+    : "Ouvre ce lien sur un téléphone Android pour ajouter " + nom + " à tes amis dans Crampon. La version iPhone arrive bientôt.");
   if (!android) return;
   const n = encodeURIComponent(nom);
   $("rejoindre").textContent = "Ajouter dans Crampon";
@@ -218,7 +285,7 @@ function montrerTrajet(t, hash, court) {
     if (absent && PUBLIEE) { $("ouvrir").classList.remove("fort"); $("installer").classList.add("fort"); $("installer").after($("ouvrir")); }
     $("note").textContent = PUBLIEE ? "Une fois Crampon installée, reviens sur ce lien et touche « Ouvrir dans Crampon »." : "Pas encore l'appli ? Le fichier GPX s'ouvre dans la plupart des GPS.";
   } else {
-    $("note").textContent = "Crampon fonctionne sur Android. Avec un iPhone ou un ordinateur, le fichier GPX s'ouvre dans la plupart des GPS.";
+    $("note").textContent = (iphone ? "Crampon arrive bientôt sur iPhone. En attendant, le" : "Crampon s'utilise sur un téléphone. Sur un ordinateur, le") + " fichier GPX s'ouvre dans la plupart des GPS.";
     $("gpx").classList.add("fort");
   }
   $("gpx").onclick = () => {
@@ -255,13 +322,16 @@ async function carte(t) {
   });
 }
 
+$("ecrire").href = "mailto:" + ["romaingibus", "gmail.com"].join("@") + "?subject=Crampon";
+// Thèmes de l'accueil : à ne pas confondre avec un trajet, un groupe ou un ami, qui passent aussi par le #
+const THEMES = ["", "preparer", "naviguer", "rassurer", "partager"];
 const hash = location.hash.slice(1), CODE = /^[0-9A-Za-z]{12}$/;
-function accueil(abime) { $("accueil").hidden = false; $("abime").hidden = !abime; boutonStore($("installer2")); }
+function accueil(abime) { $("accueil").hidden = false; $("abime").hidden = !abime; boutonStore($("installer2")); if (hash && THEMES.includes(hash)) $(hash).scrollIntoView(); }
 (async () => {
   if (hash[0] === "G" && CODE.test(hash.slice(1))) return inviter(hash.slice(1));
   if (hash[0] === "A" && hash[13] === "." && CODE.test(hash.slice(1, 13))) {
     let nom = ""; try { nom = decodeURIComponent(hash.slice(14)).replace(/\p{Cc}/gu, "").trim().slice(0, 20); } catch {}
-    return ajouterAmi(hash.slice(1, 13), nom || "Un pilote");
+    return ajouterAmi(hash.slice(1, 13), nom || "Un ami");
   }
   if (CODE.test(hash)) {
     try {
@@ -273,7 +343,7 @@ function accueil(abime) { $("accueil").hidden = false; $("abime").hidden = !abim
   const t = hash ? lire(hash) : null;
   if (t) montrerTrajet(t, hash); else accueil(/(^|&)g=/.test(hash));
 })();
-addEventListener("hashchange", () => location.reload());
+addEventListener("hashchange", () => { if ($("accueil").hidden || !THEMES.includes(location.hash.slice(1))) location.reload(); });
 </script>
 </body>
 </html>
