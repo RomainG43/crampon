@@ -25,11 +25,11 @@ th,td{text-align:left;vertical-align:top;padding:10px 12px 10px 0;border-bottom:
 <body>
 <main>
 <header><img src="icone.png" alt=""><h1>Confidentialité de Crampon</h1></header>
-<p class="doux">Application Crampon pour Android et iPhone (fr.crampon.app). Mise à jour le 28 décembre 2026.</p>
+<p class="doux">Application Crampon pour Android et iPhone (fr.crampon.app). Mise à jour le 29 décembre 2026.</p>
 <p>Crampon est éditée par Romain Gibert. Contact : <a href="mailto:romaingibus@gmail.com">romaingibus@gmail.com</a>.</p>
 
 <h2>Ta position</h2>
-<p>L'appli utilise ta position précise pour t'afficher sur la carte, calculer tes itinéraires et enregistrer tes sorties. Pendant un enregistrement, elle continue même écran éteint, jusqu'à ce que tu l'arrêtes. Ton téléphone le signale : une notification sur Android, un indicateur bleu en haut de l'écran sur iPhone.</p>
+<p>L'appli utilise ta position précise pour t'afficher sur la carte, calculer tes itinéraires et enregistrer tes sorties. Pendant un enregistrement, ou quand tu partages ta sortie avec « Base arrière », elle continue même écran éteint, jusqu'à ce que tu l'arrêtes. Ton téléphone le signale : une notification sur Android, un indicateur bleu en haut de l'écran sur iPhone.</p>
 <p>Les itinéraires et les détours sont calculés sur ton téléphone : ton départ et ton arrivée ne sont pas envoyés pour ce calcul.</p>
 
 <h2>Ce qui reste sur ton téléphone</h2>
@@ -62,6 +62,13 @@ th,td{text-align:left;vertical-align:top;padding:10px 12px 10px 0;border-bottom:
 <p>Quand tu crées ou rejoins un groupe, ta position, ta direction, ton activité et ton prénom sont envoyés aux autres membres, toutes les 5 secondes environ si tu bouges. Tout est chiffré par l'appli : le serveur de Crampon relaie les messages sans pouvoir les lire. Il garde seulement la dernière position chiffrée de chacun, pendant la sortie.</p>
 <p>Toute personne qui a le lien peut rejoindre le groupe et voir les positions. Le partage s'arrête quand tu quittes le groupe, quand son créateur le termine, et au plus tard après 12 heures.</p>
 
+<h2 id="base-arriere">Base arrière : ta sortie suivie par tes proches</h2>
+<p>Rien ne part tant que tu n'as pas choisi de partager ta sortie, ou de prévenir tes proches avec le SOS. Pendant le partage, l'appli envoie ta position, ta direction, ta vitesse, le niveau de ta batterie, le chemin déjà parcouru depuis le début de l'enregistrement, l'itinéraire prévu, ton prénom si tu l'as donné, et l'heure d'un éventuel SOS. Le départ n'est pas masqué.</p>
+<p>Tout est chiffré par l'appli, puis déposé sur le serveur de Crampon, hébergé par Cloudflare dans l'Union européenne. La clé se trouve dans le lien : ni le serveur ni l'auteur ne peuvent lire ta position. Toute personne qui a le lien peut te suivre, sur une page web hébergée par GitHub, qui demande la zone affichée à OpenFreeMap, Amazon (relief) et l'IGN.</p>
+<p>Un œil vert sur la carte et une notification te rappellent que tu es suivi. Le partage s'arrête quand tu le décides, quand tu termines ta sortie, et au plus tard après 12 heures. Ta position et ton tracé sont alors effacés du serveur. Il reste deux jours un dernier message chiffré, sans position (prénom, heure, distance), pour que tes proches sachent que la sortie est finie, puis 60 jours l'adresse du partage, vide, pour qu'elle ne puisse pas resservir. Sans réseau au moment de l'arrêt, l'effacement se fait dès que l'appli retrouve une connexion.</p>
+<p>Les proches à prévenir en cas de SOS sont choisis un par un dans tes contacts : l'appli ne lit que ceux que tu touches. Leurs noms et leurs numéros restent sur ton téléphone, hors de la sauvegarde Google ou iCloud. Le SMS est préparé par l'appli, et c'est toi qui l'envoies depuis ton téléphone.</p>
+<p>Base arrière n'est pas un service de secours : sans réseau, tes proches ne voient que ta dernière position connue. En cas d'urgence, appelle le 112.</p>
+
 <h2>Amis</h2>
 <p>Il n'y a ni compte ni annuaire : seule une personne qui a ton code (à scanner) ou ton lien d'ami peut t'envoyer une demande, et tu choisis d'accepter ou non. Ta liste d'amis reste sur ton téléphone. Un ami ne voit ta position que pendant une sortie en groupe que tu as rejointe.</p>
 <p>Une demande contient ton prénom et ton activité. Une invitation contient en plus les prénoms des autres invités et, si tu le choisis, un lien vers ta boucle. Ces messages sont chiffrés par l'appli et déposés dans une boîte sur le serveur de Crampon, hébergé par Cloudflare dans l'Union européenne, qui ne peut pas les lire. Ils sont effacés une fois traités, et au plus tard après 3 jours. Une boîte qui n'est plus utilisée est effacée après 13 mois environ.</p>
@@ -79,7 +86,7 @@ th,td{text-align:left;vertical-align:top;padding:10px 12px 10px 0;border-bottom:
 <li>pour un passage bloqué partagé : son emplacement (coordonnées, ou commune et nom du chemin) et sa date ;</li>
 <li>pour un trajet partagé : le lien.</li>
 </ul>
-<p>Ils sont effacés entièrement sous 30 jours, avis compris, et rien n'est conservé ensuite. Sans demande, un passage s'efface seul après 60 jours à 2 ans sans confirmation, un trajet partagé après un an sans être ouvert, un message entre amis après 3 jours au plus, et une sortie en groupe dès qu'elle se termine.</p>
+<p>Ils sont effacés entièrement sous 30 jours, avis compris, et rien n'est conservé ensuite. Sans demande, un passage s'efface seul après 60 jours à 2 ans sans confirmation, un trajet partagé après un an sans être ouvert, un message entre amis après 3 jours au plus, et une sortie en groupe ou suivie par tes proches dès qu'elle se termine.</p>
 </main>
 </body>
 </html>
