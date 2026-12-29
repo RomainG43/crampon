@@ -75,6 +75,10 @@ footer{padding:28px 20px calc(28px + env(safe-area-inset-bottom));color:var(--do
 .theme h3{margin:0;font-weight:800;font-size:1.25rem;line-height:1.25}
 .theme p{color:var(--doux);margin-top:4px;text-wrap:pretty}
 .points{display:grid;gap:26px}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.modes div{background:var(--mousse);border-radius:18px;padding:16px 16px 12px}
+.modes p{font-size:1rem;line-height:1.4}
+@media (min-width:900px){.modes{grid-template-columns:repeat(4,1fr);gap:14px}.modes div{padding:20px 20px 16px}}
 .theme img{width:100%;height:auto;border-radius:20px;display:block;border:1px solid var(--bouton)}
 .ecrans{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-self:start}
 @media (min-width:760px){
@@ -119,10 +123,10 @@ footer{padding:28px 20px calc(28px + env(safe-area-inset-bottom));color:var(--do
 
 <main id="accueil" hidden>
   <div class="tete"><div>
-    <p class="alerte" id="abime" hidden style="background:#2a5a3e">Ce lien est incomplet : demande qu'on te le renvoie.</p>
+    <p class="alerte" id="abime" hidden style="background:#2a5a3e">Ce lien est incomplet : demande qu'on te le renvoie.</p>
     <div class="marque"><img src="icone.png" alt="">Crampon</div>
     <h1>Le GPS qui préfère les chemins</h1>
-    <p>Dis combien de kilomètres et de quel côté partir : Crampon trace la boucle et te guide, en quad, en SSV, en moto, en 4x4, à vélo ou à pied.</p>
+    <p>Dis combien de kilomètres et de quel côté partir : Crampon trace la boucle et te guide, en quad, en SSV, en moto, en 4x4, à vélo ou à pied.</p>
     <div class="stores">
       <a class="store" id="sur-iphone"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M10 5h4"/></svg><span><small>iPhone</small>App Store</span></a>
       <a class="store" id="sur-android"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 19h2"/></svg><span><small>Android</small>Google Play</span></a>
@@ -133,12 +137,17 @@ footer{padding:28px 20px calc(28px + env(safe-area-inset-bottom));color:var(--do
   <section class="theme" id="preparer"><div class="large">
     <h2>Dis une distance, tu as ta boucle</h2>
     <img src="ecran-boucle.jpg" width="1200" height="540" loading="lazy" alt="Préparation d'une boucle de 30 km, avec le choix de la direction sur la carte">
+    <div class="modes">
+      <div><h3>Boucle</h3><p>Une distance, une direction : elle te ramène au départ.</p></div>
+      <div><h3>Destination</h3><p>Une ville, une adresse, un resto ou un point de vue : elle t'y emmène.</p></div>
+      <div><h3>A vers B</h3><p>Choisis ton départ et ton arrivée sur la carte.</p></div>
+      <div><h3>Tracer</h3><p>Pose tes points un par un, le tracé suit les chemins.</p></div>
+    </div>
     <div class="points">
-      <div><h3>À moteur, à vélo ou à pied</h3><p>Quad, SSV, moto, 4x4, VTT, gravel, rando ou trail : les chemins proposés changent avec ton activité. À pied, les boucles commencent à 5 km.</p></div>
-      <div><h3>Le tracé te plaît presque ?</h3><p>Tire-le du doigt vers un autre chemin. Tu peux aussi choisir où passer, et quelle zone éviter.</p></div>
+      <div><h3>À moteur, à vélo ou à pied</h3><p>Quad, SSV, moto, 4x4, VTT, gravel, rando ou trail : les chemins proposés changent avec ton activité. À pied, les boucles commencent à 5 km.</p></div>
+      <div><h3>Le tracé te plaît presque ?</h3><p>Tire-le du doigt vers un autre chemin. Tu peux aussi choisir où passer, et quelle zone éviter.</p></div>
       <div><h3>Sur plusieurs jours</h3><p>Assemble tes étapes, lance-les l'une après l'autre et envoie l'itinéraire entier au groupe.</p></div>
       <div><h3>Tes lieux à toi</h3><p>Garde un point de vue ou un coin pique-nique sur ta carte, et fais-y passer ta prochaine sortie. Ils restent privés.</p></div>
-      <div data-depuis="62"><h3>Une carte pour chercher</h3><p>Les chemins se voient de plus loin quand tu dézoomes, et tu peux afficher les stations-service.</p></div>
     </div>
   </div></section>
   <section class="theme" id="naviguer"><div class="duo">
@@ -150,7 +159,7 @@ footer{padding:28px 20px calc(28px + env(safe-area-inset-bottom));color:var(--do
     <div class="points">
       <div><h3>Rien que la carte</h3><p>En plein écran, il reste la carte, le prochain virage et ta vitesse. La nuit, les couleurs changent toutes seules.</p></div>
       <div><h3>Une vraie vue roadbook</h3><p>Les croisements défilent case par case, avec les distances. Un appui long, et tu ajoutes ta note.</p></div>
-      <div><h3>Annoncé avant d'y être</h3><p>Danger, gué, ravito, point de vue : tes notes s'affichent 200 m avant.</p></div>
+      <div><h3>Annoncé avant d'y être</h3><p>Danger, gué, ravito, point de vue : tes notes s'affichent 200 m avant.</p></div>
     </div>
   </div></section>
   <section class="theme" id="rassurer"><div class="duo">
@@ -160,9 +169,9 @@ footer{padding:28px 20px calc(28px + env(safe-area-inset-bottom));color:var(--do
       <img src="ecran-note.jpg" width="540" height="1170" loading="lazy" alt="Une note annoncée en route : gué dans 180 mètres, passe à droite">
     </div>
     <div class="points">
-      <div data-depuis="63"><h3>Base arrière : tes proches te suivent</h3><p>Ils voient ta sortie sur une page web, sans installer l'appli. En cas de pépin, un appui long prépare le SMS avec ta position.</p></div>
-      <div><h3>Sans réseau, tu restes guidé</h3><p>Télécharge ton coin avant de partir : itinéraires et détours se calculent même au fond des bois.</p></div>
-      <div><h3>Un passage bloqué ? Un détour</h3><p>Une barrière, un arbre en travers : tu le signales, Crampon trouve un autre chemin et prévient les autres.</p></div>
+      <div data-depuis="63"><h3>Base arrière : tes proches te suivent</h3><p>Ils voient ta sortie sur une page web, sans installer l'appli. En cas de pépin, un appui long prépare le SMS avec ta position.</p></div>
+      <div><h3>Sans réseau, tu restes guidé</h3><p>Télécharge ton coin avant de partir : itinéraires et détours se calculent même au fond des bois.</p></div>
+      <div><h3>Un passage bloqué ? Un détour</h3><p>Une barrière, un arbre en travers : tu le signales, Crampon trouve un autre chemin et prévient les autres.</p></div>
       <div><h3>Les chemins privés, signalés</h3><p>Le tracé est comparé au cadastre et aux données de l'IGN. Les passages douteux s'affichent en orange, et tu peux les éviter.</p></div>
       <div><h3>Tes sorties restent à toi</h3><p>Pas de compte, pas de publicité. Tes trajets restent sur ton téléphone tant que tu ne les partages pas.</p></div>
     </div>
@@ -174,8 +183,8 @@ footer{padding:28px 20px calc(28px + env(safe-area-inset-bottom));color:var(--do
       <img src="ecran-etapes.jpg" width="540" height="1170" loading="lazy" alt="Un itinéraire de trois étapes, 102,5 km">
     </div>
     <div class="points">
-      <div><h3>Ensemble, sans se perdre</h3><p>Invite tes amis : vous vous voyez en direct sur la carte, le temps de la sortie.</p></div>
-      <div><h3>Un lien, et c'est parti</h3><p>Envoie ta boucle : on voit le tracé et les kilomètres sans installer l'appli, et on peut récupérer le GPX.</p></div>
+      <div><h3>Ensemble, sans se perdre</h3><p>Invite tes amis : vous vous voyez en direct sur la carte, le temps de la sortie.</p></div>
+      <div><h3>Un lien, et c'est parti</h3><p>Envoie ta boucle : on voit le tracé et les kilomètres sans installer l'appli, et on peut récupérer le GPX.</p></div>
       <div><h3>Le film de ta sortie</h3><p>De retour, revois ta trace en 3D et partage la vidéo.</p></div>
     </div>
   </div></section>
