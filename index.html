@@ -69,7 +69,7 @@ footer{padding:28px 20px calc(28px + env(safe-area-inset-bottom));color:var(--do
 .profil path{vector-effect:non-scaling-stroke;stroke-linejoin:round;stroke-linecap:round;fill:none}
 .profil .aire{fill:#cfdcc6}.profil .ligne{stroke:var(--sapin);stroke-width:2}.profil .raide{stroke:#d9480f;stroke-width:4}.profil .ici{stroke:var(--encre);stroke-width:1.5}
 .km{position:relative;height:1.4em;margin-top:4px;color:var(--doux);font-size:.85rem}
-.km span{position:absolute;transform:translateX(-50%)}.km span:first-child{transform:none}.km span:last-child{transform:translateX(-100%)}
+.km span{position:absolute;white-space:nowrap;transform:translateX(-50%)}.km span:first-child{transform:none}.km span:last-child{transform:translateX(-100%)}
 .zone{padding:5px 12px 2px;border-radius:12px;background:var(--sapin);color:#fff;font:800 14px/1.3 Overpass,system-ui,sans-serif;pointer-events:none}
 .ici-carte{width:18px;height:18px;border-radius:50%;background:var(--jaune);border:3px solid var(--encre);pointer-events:none}
 .note{margin-top:14px;color:var(--doux);font-size:.95rem;line-height:1.45}
@@ -353,6 +353,7 @@ function recevoirLieux(h, code, n) {
 }
 
 function montrerTrajet(t, hash, court) {
+  t.zones = zones(t.pts); if (t.sortie) t.pts = couper(t.pts, t.zones);
   document.title = t.nom + " sur Crampon";
   $("trajet").hidden = false;
   $("nom").textContent = t.nom;
@@ -397,6 +398,13 @@ function zones(pts) {
   const zone = (nom, p, r, tour) => { const v = Math.abs(g) / 1000003 * 2 * Math.PI + tour, k = 111195, c = Math.cos(p[1] * Math.PI / 180); return { nom, c: [p[0] + Math.cos(v) * 150 / (k * c), p[1] + Math.sin(v) * 150 / k], r }; };
   if (d < 1000) return [zone("Départ et arrivée", [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2], Math.max(400, d / 2 + 200), 0)];
   return [zone("Départ", a, 400, 0), zone("Arrivée", b, 400, 2)];
+}
+/** Sortie enregistrée : le tracé s'arrête au bord des cercles. Sinon, les deux bouts se font face et désignent le départ. Un trajet préparé reste entier, pour pouvoir le suivre. */
+function couper(pts, zs) {
+  const dans = (p, z) => dist(p, z.c) < z.r; let a = 0, b = pts.length - 1;
+  while (a < b && dans(pts[a], zs[0])) a++;
+  while (b > a && dans(pts[b], zs.at(-1))) b--;
+  return b - a < 2 ? pts : pts.slice(a, b + 1);
 }
 const autour = (z, v) => [z.c[0] + Math.cos(v) * z.r / (111195 * Math.cos(z.c[1] * Math.PI / 180)), z.c[1] + Math.sin(v) * z.r / 111195];
 function chevron() {
@@ -463,11 +471,11 @@ async function carte(t) {
     map.addLayer({ id: "t2", type: "line", source: "t", layout: rond, paint: { "line-color": "#e5169f", "line-width": 5 } }, avant);
     map.addImage("sens", chevron(), { pixelRatio: 2 });
     map.addLayer({ id: "t3", type: "symbol", source: "t", layout: { "symbol-placement": "line", "symbol-spacing": 90, "icon-image": "sens", "icon-rotation-alignment": "map", "icon-allow-overlap": true, "icon-ignore-placement": true } });
-    const zs = zones(t.pts);
+    const zs = t.zones;
     map.addSource("z", { type: "geojson", data: { type: "FeatureCollection", features: zs.map(z => ({ type: "Feature", properties: {}, geometry: { type: "Polygon", coordinates: [Array.from({ length: 49 }, (_, i) => autour(z, i / 24 * Math.PI))] } })) } });
     map.addLayer({ id: "z1", type: "fill", source: "z", paint: { "fill-color": "#17402A", "fill-opacity": .22 } }, "t1");
     map.addLayer({ id: "z2", type: "line", source: "z", paint: { "line-color": "#17402A", "line-width": 2.5 } }, "t1");
-    for (const z of zs) { const e = document.createElement("div"); e.className = "zone"; e.textContent = z.nom; new maplibregl.Marker({ element: e, anchor: "bottom" }).setLngLat(autour(z, Math.PI / 2)).addTo(map); }
+    for (const z of zs) { const e = document.createElement("div"); e.className = "zone"; e.textContent = z.nom; new maplibregl.Marker({ element: e, anchor: "top", offset: [0, 5] }).setLngLat(autour(z, -Math.PI / 2)).addTo(map); }
     plan = map;
     window.pret = true;
   });
