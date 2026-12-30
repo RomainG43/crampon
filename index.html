@@ -61,6 +61,17 @@ footer{padding:28px 20px calc(28px + env(safe-area-inset-bottom));color:var(--do
 .chiffres dt{color:var(--doux);font-size:.9rem;line-height:1.3}
 .chiffres dd{margin:0;font-weight:800;font-size:1.6rem;line-height:1.2}
 .actions{display:grid;gap:10px}
+.profil{margin:0 0 18px}
+.profil figcaption{display:flex;justify-content:space-between;gap:4px 14px;flex-wrap:wrap;color:var(--doux);font-size:.9rem}
+.profil strong{color:var(--encre);font-weight:800}
+.profil output{font-variant-numeric:tabular-nums}
+.profil svg{display:block;width:100%;height:112px;margin-top:4px;touch-action:pan-y;cursor:crosshair}
+.profil path{vector-effect:non-scaling-stroke;stroke-linejoin:round;stroke-linecap:round;fill:none}
+.profil .aire{fill:#cfdcc6}.profil .ligne{stroke:var(--sapin);stroke-width:2}.profil .raide{stroke:#d9480f;stroke-width:4}.profil .ici{stroke:var(--encre);stroke-width:1.5}
+.km{position:relative;height:1.4em;margin-top:4px;color:var(--doux);font-size:.85rem}
+.km span{position:absolute;transform:translateX(-50%)}.km span:first-child{transform:none}.km span:last-child{transform:translateX(-100%)}
+.zone{padding:5px 12px 2px;border-radius:12px;background:var(--sapin);color:#fff;font:800 14px/1.3 Overpass,system-ui,sans-serif;pointer-events:none}
+.ici-carte{width:18px;height:18px;border-radius:50%;background:var(--jaune);border:3px solid var(--encre);pointer-events:none}
 .note{margin-top:14px;color:var(--doux);font-size:.95rem;line-height:1.45}
 .alerte{background:var(--sapin);color:#fff;border-radius:16px;padding:14px 18px 11px;margin-bottom:14px}
 .maplibregl-ctrl-attrib{font:500 10px/1.4 Overpass,system-ui,sans-serif}
@@ -128,6 +139,11 @@ footer{padding:28px 20px calc(28px + env(safe-area-inset-bottom));color:var(--do
     <p class="de" id="de"></p>
     <h1 id="nom"></h1>
     <dl class="chiffres" id="chiffres"></dl>
+    <figure class="profil" id="profil" hidden>
+      <figcaption><strong>Altitude</strong><output id="pf-lu">Calcul du profil…</output></figcaption>
+      <svg id="pf-dessin" role="img" aria-label="Profil d'altitude" viewBox="0 0 380 100" preserveAspectRatio="none"></svg>
+      <div class="km" id="pf-km"></div>
+    </figure>
     <div class="actions">
       <a class="b fort" id="ouvrir" hidden>Ouvrir dans Crampon</a>
       <a class="b" id="installer"></a>
@@ -369,7 +385,62 @@ function montrerTrajet(t, hash, court) {
     a.download = (t.nom.replace(/[^\p{L}\p{N} _-]/gu, "_").trim() || "Trajet") + ".gpx";
     document.body.append(a); a.click(); a.remove();
   };
-  carte(t);
+  carte(t); tracerProfil(t);
+}
+
+// ---- Zones de départ et d'arrivée. Le lien ne contient déjà plus les abords du départ et de l'arrivée ; le cercle est décalé exprès, son centre n'indique rien.
+const dist = (a, b) => Math.hypot((b[1] - a[1]) * 111195, (b[0] - a[0]) * 111195 * Math.cos((a[1] + b[1]) / 2 * Math.PI / 180));
+function zones(pts) {
+  const a = pts[0], b = pts.at(-1), d = dist(a, b);
+  // Décalage tiré du tracé : toujours le même pour un même lien, sinon plusieurs ouvertures donneraient le vrai centre
+  let g = 7; for (const p of pts) g = (g * 31 + Math.round(p[0] * 1e5) * 17 + Math.round(p[1] * 1e5)) % 1000003;
+  const zone = (nom, p, r, tour) => { const v = Math.abs(g) / 1000003 * 2 * Math.PI + tour, k = 111195, c = Math.cos(p[1] * Math.PI / 180); return { nom, c: [p[0] + Math.cos(v) * 150 / (k * c), p[1] + Math.sin(v) * 150 / k], r }; };
+  if (d < 1000) return [zone("Départ et arrivée", [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2], Math.max(400, d / 2 + 200), 0)];
+  return [zone("Départ", a, 400, 0), zone("Arrivée", b, 400, 2)];
+}
+const autour = (z, v) => [z.c[0] + Math.cos(v) * z.r / (111195 * Math.cos(z.c[1] * Math.PI / 180)), z.c[1] + Math.sin(v) * z.r / 111195];
+function chevron() {
+  const c = document.createElement("canvas"); c.width = c.height = 40; const x = c.getContext("2d"); x.lineCap = x.lineJoin = "round";
+  for (const [w, k] of [[13, "#16291e"], [6, "#fff"]]) { x.lineWidth = w; x.strokeStyle = k; x.beginPath(); x.moveTo(14, 10); x.lineTo(26, 20); x.lineTo(14, 30); x.stroke(); }
+  return x.getImageData(0, 0, 40, 40);
+}
+
+// ---- Profil d'altitude, calculé ici avec les tuiles du relief de la carte : le tracé n'est envoyé à personne
+let plan = null, repere = null;
+async function altitudes(pts) {
+  const d = [0]; for (let i = 1; i < pts.length; i++) d.push(d[i - 1] + dist(pts[i - 1], pts[i]));
+  const total = d.at(-1), n = Math.min(400, Math.max(20, Math.round(total / 50))), l = []; let j = 0;
+  for (let k = 0; k <= n; k++) { const x = total * k / n; while (j < d.length - 2 && d[j + 1] < x) j++; const f = d[j + 1] > d[j] ? (x - d[j]) / (d[j + 1] - d[j]) : 0, a = pts[j], b = pts[j + 1]; l.push({ x, p: [a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f] }); }
+  const pixel = (p, z) => { const m = 256 * 2 ** z, s = Math.sin(p[1] * Math.PI / 180); return [(p[0] + 180) / 360 * m - .5, (.5 - Math.log((1 + s) / (1 - s)) / (4 * Math.PI)) * m - .5]; };
+  const coins = (p, z) => { const [x, y] = pixel(p, z), X = Math.floor(x), Y = Math.floor(y); return [[X, Y, (1 - x + X) * (1 - y + Y)], [X + 1, Y, (x - X) * (1 - y + Y)], [X, Y + 1, (1 - x + X) * (y - Y)], [X + 1, Y + 1, (x - X) * (y - Y)]]; };
+  const cle = (X, Y) => (X >> 8) + "/" + (Y >> 8);
+  let z = 13, liste; do liste = new Set(l.flatMap(c => coins(c.p, z).map(q => cle(q[0], q[1])))); while (liste.size > 40 && --z > 8);
+  const tuiles = new Map(await Promise.all([...liste].map(async t => {
+    const im = new Image(); im.crossOrigin = "anonymous"; im.src = `https://s3.amazonaws.com/elevation-tiles-prod/terrarium/${z}/${t}.png`; await im.decode();
+    const c = document.createElement("canvas"); c.width = c.height = 256; const x = c.getContext("2d", { willReadFrequently: true }); x.drawImage(im, 0, 0); return [t, x.getImageData(0, 0, 256, 256).data];
+  })));
+  for (const c of l) c.h = coins(c.p, z).reduce((s, [X, Y, f]) => { const v = tuiles.get(cle(X, Y)), i = ((Y & 255) * 256 + (X & 255)) * 4; return s + f * (v[i] * 256 + v[i + 1] + v[i + 2] / 256 - 32768); }, 0);
+  const o = Math.max(1, Math.round(75 / (total / n))); return l.map((c, i) => { const v = l.slice(Math.max(0, i - o), i + o + 1); return { ...c, h: v.reduce((s, q) => s + q.h, 0) / v.length }; });
+}
+async function tracerProfil(t) {
+  $("profil").hidden = false;
+  let l; try { l = await altitudes(t.pts); } catch { $("profil").hidden = true; return; }
+  const total = l.at(-1).x, bas = Math.min(...l.map(c => c.h)), haut = Math.max(...l.map(c => c.h)), ampleur = Math.max(haut - bas, 60), X = c => (c.x / total * 380).toFixed(1), Y = c => (90 - (c.h - bas) / ampleur * 82).toFixed(1), trace = l.map(c => X(c) + " " + Y(c)).join("L");
+  let raide = ""; for (let i = 0, k = 0; i < l.length - 1; i++) { while (k < l.length - 1 && l[k].x - l[i].x < 150) k++; if (l[k].x - l[i].x > 100 && (l[k].h - l[i].h) / (l[k].x - l[i].x) >= .08) for (let q = i; q < k; q++) raide += `M${X(l[q])} ${Y(l[q])}L${X(l[q + 1])} ${Y(l[q + 1])}`; }
+  const svg = $("pf-dessin"), repos = `de ${fr(bas)} à ${fr(haut)} m` + (raide ? ", orange : montée de 8 % et plus" : "");
+  svg.innerHTML = `<path class="aire" d="M0 100L${trace}L380 100z"/><path class="ligne" d="M${trace}"/><path class="raide" d="${raide}"/><path class="ici"/>`;
+  svg.setAttribute("aria-label", `Profil d'altitude, de ${fr(bas)} à ${fr(haut)} mètres`); $("pf-lu").textContent = repos;
+  const pas = [1, 2, 5, 10, 20, 50, 100].find(k => total / 1000 / k <= 7) || 200; let km = ""; for (let k = 0; k * 1000 < total * .9; k += pas) km += `<span style="left:${k * 1e5 / total}%">${k}</span>`;
+  $("pf-km").innerHTML = km + `<span style="left:100%">${fr(total / 1000)} km</span>`;
+  const ici = svg.querySelector(".ici");
+  svg.onpointermove = svg.onpointerdown = e => {
+    const b = svg.getBoundingClientRect(), i = Math.max(0, Math.min(l.length - 1, Math.round((e.clientX - b.left) / b.width * (l.length - 1)))), c = l[i];
+    const a = l.findLast(q => q.x <= c.x - 50) || l[0], z = l.find(q => q.x >= c.x + 50) || l.at(-1), pente = Math.round((z.h - a.h) / Math.max(1, z.x - a.x) * 100);
+    ici.setAttribute("d", `M${X(c)} 0V100`); $("pf-lu").textContent = `km ${fr(c.x / 1000, 1)}, ${fr(c.h)} m, pente ${pente > 0 ? "+" : pente < 0 ? "−" : ""}${Math.abs(pente)} %`;
+    if (!plan) return;
+    if (!repere) { const p = document.createElement("div"); p.className = "ici-carte"; repere = new maplibregl.Marker({ element: p }).setLngLat(c.p).addTo(plan); } else repere.setLngLat(c.p);
+  };
+  svg.onpointerleave = svg.onpointercancel = () => { ici.removeAttribute("d"); $("pf-lu").textContent = repos; repere?.remove(); repere = null; };
 }
 
 async function carte(t) {
@@ -390,6 +461,14 @@ async function carte(t) {
     const rond = { "line-cap": "round", "line-join": "round" };
     map.addLayer({ id: "t1", type: "line", source: "t", layout: rond, paint: { "line-color": "#fff", "line-width": 9 } }, avant);
     map.addLayer({ id: "t2", type: "line", source: "t", layout: rond, paint: { "line-color": "#e5169f", "line-width": 5 } }, avant);
+    map.addImage("sens", chevron(), { pixelRatio: 2 });
+    map.addLayer({ id: "t3", type: "symbol", source: "t", layout: { "symbol-placement": "line", "symbol-spacing": 90, "icon-image": "sens", "icon-rotation-alignment": "map", "icon-allow-overlap": true, "icon-ignore-placement": true } });
+    const zs = zones(t.pts);
+    map.addSource("z", { type: "geojson", data: { type: "FeatureCollection", features: zs.map(z => ({ type: "Feature", properties: {}, geometry: { type: "Polygon", coordinates: [Array.from({ length: 49 }, (_, i) => autour(z, i / 24 * Math.PI))] } })) } });
+    map.addLayer({ id: "z1", type: "fill", source: "z", paint: { "fill-color": "#17402A", "fill-opacity": .22 } }, "t1");
+    map.addLayer({ id: "z2", type: "line", source: "z", paint: { "line-color": "#17402A", "line-width": 2.5 } }, "t1");
+    for (const z of zs) { const e = document.createElement("div"); e.className = "zone"; e.textContent = z.nom; new maplibregl.Marker({ element: e, anchor: "bottom" }).setLngLat(autour(z, Math.PI / 2)).addTo(map); }
+    plan = map;
     window.pret = true;
   });
 }
