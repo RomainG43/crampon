@@ -67,7 +67,8 @@ footer{padding:28px 20px calc(28px + env(safe-area-inset-bottom));color:var(--do
 .profil output{font-variant-numeric:tabular-nums}
 .profil svg{display:block;width:100%;height:112px;margin-top:4px;touch-action:pan-y;cursor:crosshair}
 .profil path{vector-effect:non-scaling-stroke;stroke-linejoin:round;stroke-linecap:round;fill:none}
-.profil .aire{fill:#cfdcc6}.profil .ligne{stroke:var(--sapin);stroke-width:2}.profil .raide{stroke:#d9480f;stroke-width:4}.profil .ici{stroke:var(--encre);stroke-width:1.5}
+.profil .aire{fill:#cfdcc6}.profil .ligne{stroke:var(--sapin);stroke-width:2}.profil .raide{stroke:#d9480f;stroke-width:4}.profil .ici{stroke:var(--encre);stroke-width:1.5}.profil .rond{stroke:var(--encre);stroke-width:20}.profil .coeur{stroke:var(--jaune);stroke-width:14}
+.profil svg{overflow:visible}.profil p{color:var(--doux);font-size:.9rem;line-height:1.4;margin-top:2px}.profil #pf-aide{color:var(--encre)}
 .km{position:relative;height:1.4em;margin-top:4px;color:var(--doux);font-size:.85rem}
 .km span{position:absolute;white-space:nowrap;transform:translateX(-50%)}.km span:first-child{transform:none}.km span:last-child{transform:translateX(-100%)}
 .zone{padding:5px 12px 2px;border-radius:12px;background:var(--sapin);color:#fff;font:800 14px/1.3 Overpass,system-ui,sans-serif;pointer-events:none}
@@ -143,6 +144,8 @@ footer{padding:28px 20px calc(28px + env(safe-area-inset-bottom));color:var(--do
       <figcaption><strong>Altitude</strong><output id="pf-lu">Calcul du profil…</output></figcaption>
       <svg id="pf-dessin" role="img" aria-label="Profil d'altitude" viewBox="0 0 380 100" preserveAspectRatio="none"></svg>
       <div class="km" id="pf-km"></div>
+      <p id="pf-aide" hidden></p>
+      <p id="pf-orange" hidden>Orange : montée de 8 % et plus.</p>
     </figure>
     <div class="actions">
       <a class="b fort" id="ouvrir" hidden>Ouvrir dans Crampon</a>
@@ -414,7 +417,13 @@ function chevron() {
 }
 
 // ---- Profil d'altitude, calculé ici avec les tuiles du relief de la carte : le tracé n'est envoyé à personne
-let plan = null, repere = null;
+let plan = null, repere = null, endroit = null;
+/** Le point jaune de la carte, au même endroit que sur le profil. La carte et le profil arrivent dans n'importe quel ordre. */
+function montrerRepere() {
+  if (!plan || !endroit) return;
+  if (repere) return repere.setLngLat(endroit);
+  const p = document.createElement("div"); p.className = "ici-carte"; repere = new maplibregl.Marker({ element: p }).setLngLat(endroit).addTo(plan);
+}
 async function altitudes(pts) {
   const d = [0]; for (let i = 1; i < pts.length; i++) d.push(d[i - 1] + dist(pts[i - 1], pts[i]));
   const total = d.at(-1), n = Math.min(400, Math.max(20, Math.round(total / 50))), l = []; let j = 0;
@@ -435,20 +444,24 @@ async function tracerProfil(t) {
   let l; try { l = await altitudes(t.pts); } catch { $("profil").hidden = true; return; }
   const total = l.at(-1).x, bas = Math.min(...l.map(c => c.h)), haut = Math.max(...l.map(c => c.h)), ampleur = Math.max(haut - bas, 60), X = c => (c.x / total * 380).toFixed(1), Y = c => (90 - (c.h - bas) / ampleur * 82).toFixed(1), trace = l.map(c => X(c) + " " + Y(c)).join("L");
   let raide = ""; for (let i = 0, k = 0; i < l.length - 1; i++) { while (k < l.length - 1 && l[k].x - l[i].x < 150) k++; if (l[k].x - l[i].x > 100 && (l[k].h - l[i].h) / (l[k].x - l[i].x) >= .08) for (let q = i; q < k; q++) raide += `M${X(l[q])} ${Y(l[q])}L${X(l[q + 1])} ${Y(l[q + 1])}`; }
-  const svg = $("pf-dessin"), repos = `de ${fr(bas)} à ${fr(haut)} m` + (raide ? ", orange : montée de 8 % et plus" : "");
-  svg.innerHTML = `<path class="aire" d="M0 100L${trace}L380 100z"/><path class="ligne" d="M${trace}"/><path class="raide" d="${raide}"/><path class="ici"/>`;
+  const svg = $("pf-dessin"), repos = `de ${fr(bas)} à ${fr(haut)} m`;
+  svg.innerHTML = `<path class="aire" d="M0 100L${trace}L380 100z"/><path class="ligne" d="M${trace}"/><path class="raide" d="${raide}"/><path class="ici"/><path class="rond"/><path class="coeur"/>`; $("pf-orange").hidden = !raide;
   svg.setAttribute("aria-label", `Profil d'altitude, de ${fr(bas)} à ${fr(haut)} mètres`); $("pf-lu").textContent = repos;
   const pas = [1, 2, 5, 10, 20, 50, 100].find(k => total / 1000 / k <= 7) || 200; let km = ""; for (let k = 0; k * 1000 < total * .9; k += pas) km += `<span style="left:${k * 1e5 / total}%">${k}</span>`;
   $("pf-km").innerHTML = km + `<span style="left:100%">${fr(total / 1000)} km</span>`;
-  const ici = svg.querySelector(".ici");
+  const poser = c => { svg.querySelector(".ici").setAttribute("d", `M${X(c)} 0V100`); for (const q of [".rond", ".coeur"]) svg.querySelector(q).setAttribute("d", `M${X(c)} ${Y(c)}h0`); endroit = c.p; montrerRepere(); };
+  // Posé d'avance au point le plus haut : on voit que le profil et la carte vont ensemble, et que le point se déplace
+  poser(l.reduce((m, c) => c.h > m.h ? c : m));
+  let connu = false; try { connu = localStorage.getItem("profil-connu") === "1"; } catch { /* navigation privée */ }
+  const aide = $("pf-aide"); aide.hidden = connu;
+  aide.textContent = matchMedia("(hover: hover)").matches ? "Passe la souris sur le profil pour suivre le tracé." : "Glisse ton doigt sur le profil pour suivre le tracé.";
   svg.onpointermove = svg.onpointerdown = e => {
     const b = svg.getBoundingClientRect(), i = Math.max(0, Math.min(l.length - 1, Math.round((e.clientX - b.left) / b.width * (l.length - 1)))), c = l[i];
     const a = l.findLast(q => q.x <= c.x - 50) || l[0], z = l.find(q => q.x >= c.x + 50) || l.at(-1), pente = Math.round((z.h - a.h) / Math.max(1, z.x - a.x) * 100);
-    ici.setAttribute("d", `M${X(c)} 0V100`); $("pf-lu").textContent = `km ${fr(c.x / 1000, 1)}, ${fr(c.h)} m, pente ${pente > 0 ? "+" : pente < 0 ? "−" : ""}${Math.abs(pente)} %`;
-    if (!plan) return;
-    if (!repere) { const p = document.createElement("div"); p.className = "ici-carte"; repere = new maplibregl.Marker({ element: p }).setLngLat(c.p).addTo(plan); } else repere.setLngLat(c.p);
+    poser(c); $("pf-lu").textContent = `km ${fr(c.x / 1000, 1)}, ${fr(c.h)} m, pente ${pente > 0 ? "+" : pente < 0 ? "−" : ""}${Math.abs(pente)} %`;
+    // La place reste prise : rien ne bouge sous le doigt. L'aide ne revient pas à la visite suivante
+    if (!connu) { connu = true; aide.style.visibility = "hidden"; try { localStorage.setItem("profil-connu", "1"); } catch { /* navigation privée */ } }
   };
-  svg.onpointerleave = svg.onpointercancel = () => { ici.removeAttribute("d"); $("pf-lu").textContent = repos; repere?.remove(); repere = null; };
 }
 
 async function carte(t) {
@@ -476,7 +489,7 @@ async function carte(t) {
     map.addLayer({ id: "z1", type: "fill", source: "z", paint: { "fill-color": "#17402A", "fill-opacity": .22 } }, "t1");
     map.addLayer({ id: "z2", type: "line", source: "z", paint: { "line-color": "#17402A", "line-width": 2.5 } }, "t1");
     for (const z of zs) { const e = document.createElement("div"); e.className = "zone"; e.textContent = z.nom; new maplibregl.Marker({ element: e, anchor: "top", offset: [0, 5] }).setLngLat(autour(z, -Math.PI / 2)).addTo(map); }
-    plan = map;
+    plan = map; montrerRepere();
     window.pret = true;
   });
 }
