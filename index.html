@@ -3,17 +3,32 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Crampon, le GPS des chemins : quad, moto, 4x4, vélo, à pied</title>
-<meta name="description" content="Boucles à la demande, guidage virage par virage, roadbook, même sans réseau. En quad, en moto, en 4x4, à vélo ou à pied. Bientôt sur Android et iPhone.">
+<title>Crampon : appli GPS tout-terrain, quad, moto, 4x4, VTT, rando</title>
+<meta name="description" content="L'appli GPS tout-terrain qui trace des boucles sur les chemins et te guide virage par virage, même sans réseau. En quad, SSV, moto, 4x4, VTT ou à pied.">
+<link rel="canonical" href="https://crampongps.com/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Crampon, le GPS des chemins">
 <meta property="og:description" content="Des boucles sur mesure et un guidage qui marche sans réseau. En quad, en moto, en 4x4, à vélo ou à pied.">
-<meta property="og:image" content="https://romaing43.github.io/crampon/apercu.png">
-<meta property="og:url" content="https://romaing43.github.io/crampon/">
+<meta property="og:image" content="https://crampongps.com/apercu.png">
+<meta property="og:url" content="https://crampongps.com/">
+<meta property="og:site_name" content="Crampon">
 <meta property="og:locale" content="fr_FR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#17402A">
 <link rel="icon" href="icone.png">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"WebSite","@id":"https://crampongps.com/#site","url":"https://crampongps.com/","name":"Crampon","alternateName":["Crampon GPS","crampongps.com"],"inLanguage":"fr","publisher":{"@id":"https://crampongps.com/#editeur"}},
+{"@type":"Person","@id":"https://crampongps.com/#editeur","name":"Romain Gibert"},
+{"@type":"MobileApplication","@id":"https://crampongps.com/#appli","name":"Crampon","alternateName":"Crampon GPS","description":"Appli GPS tout-terrain : boucles sur les chemins à la distance voulue, guidage virage par virage sans réseau, roadbook, sorties en groupe et suivi par les proches. Pour le quad, le SSV, la moto, le 4x4, le VTT, le gravel, la randonnée et le trail.","url":"https://crampongps.com/","image":"https://crampongps.com/apercu.png","applicationCategory":"TravelApplication","operatingSystem":"Android 12 ou plus récent","inLanguage":"fr","areaServed":["France","Belgique"],"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"author":{"@id":"https://crampongps.com/#editeur"}}
+]}
+</script>
+<script>
+// L'accueil est visible d'office, pour les moteurs et les IA qui ne lancent pas le script. Un lien de trajet, de groupe ou d'ami (après le #) le cache avant l'affichage.
+// Thèmes de l'accueil : à ne pas confondre avec ces liens, qui passent aussi par le #
+const THEMES = ["", "preparer", "ordinateur", "naviguer", "rassurer", "partager"];
+if (!THEMES.includes(location.hash.slice(1))) document.documentElement.classList.add("lien");
+</script>
 <style>
 @font-face{font-family:Overpass;src:url(police/overpass.woff2) format("woff2");font-weight:100 900;font-display:swap}
 :root{--sapin:#17402a;--encre:#16291e;--doux:#4a5f52;--mousse:#f0f5eb;--bouton:#e1eada;--jaune:#ffd400}
@@ -24,12 +39,17 @@ h1,h2,p{margin:0;text-wrap:balance}
 h1{font-weight:800;font-size:clamp(1.7rem,6vw,2.6rem);line-height:1.12;letter-spacing:-.01em}
 h2{font-weight:800;font-size:1.3rem;line-height:1.25}
 a{color:var(--sapin)}
-[hidden]{display:none!important}
+[hidden],.lien #accueil{display:none!important}
 .b{display:flex;align-items:center;justify-content:center;min-height:60px;padding:14px 22px 10px;border-radius:18px;border:0;font:800 1.15rem/1.2 Overpass,system-ui,sans-serif;text-decoration:none;text-align:center;cursor:pointer;background:var(--bouton);color:var(--encre)}
 .b.fort{background:var(--jaune)}
 .b.attente{background:var(--mousse);color:var(--doux);cursor:default}
 .b:focus-visible,a:focus-visible{outline:3px solid var(--sapin);outline-offset:3px}
 footer{padding:28px 20px calc(28px + env(safe-area-inset-bottom));color:var(--doux);font-size:.9rem;text-align:center}
+
+.plan{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:22px 30px;max-width:760px;margin:0 auto 26px;text-align:left}
+.plan div{display:grid;align-content:start}
+.plan b{color:var(--encre);font-weight:800}
+.plan a{padding:9px 0 5px}
 
 /* Trajet reçu : la carte d'abord, la fiche posée dessus */
 #carte{height:54vh;height:54svh;min-height:280px;background:#edf0d3}
@@ -128,7 +148,7 @@ footer{padding:28px 20px calc(28px + env(safe-area-inset-bottom));color:var(--do
   </div></div>
 </main>
 
-<main id="accueil" hidden>
+<main id="accueil">
   <div class="tete"><div>
     <p class="alerte" id="abime" hidden style="background:#2a5a3e">Ce lien est incomplet : demande qu'on te le renvoie.</p>
     <div class="marque"><img src="icone.png" alt="">Crampon</div>
@@ -210,7 +230,7 @@ footer{padding:28px 20px calc(28px + env(safe-area-inset-bottom));color:var(--do
   </div></section>
 </main>
 
-<footer><a href="confidentialite.html">Confidentialité</a><br>Crampon est éditée par Romain Gibert. Une question, un problème ? <a id="ecrire" href="#">Écris-moi</a></footer>
+<footer><nav class="plan" aria-label="Pages"><div><b>Selon ton activité</b><a href="gps-quad">Quad et SSV</a><a href="gps-moto">Moto, trail et enduro</a><a href="gps-4x4">4x4</a><a href="itineraire-vtt">VTT</a><a href="itineraire-gravel">Gravel</a><a href="rando-trail">Rando et trail à pied</a></div><div><b>Ce que tu peux faire</b><a href="boucle-gpx">Créer une boucle GPX</a><a href="itineraire-etapes">Itinéraire par étapes</a><a href="roadbook">Roadbook</a><a href="sortie-groupe">Sortie en groupe</a><a href="base-arriere">Base arrière</a></div><div><b>À savoir</b><a href="chemins-autorises">Où rouler : chemins autorisés</a><a href="questions">Questions fréquentes</a><a href="confidentialite.html">Confidentialité</a></div></nav>Crampon est éditée par Romain Gibert. Une question, un problème ? <a id="ecrire" href="#">Écris-moi</a></footer>
 
 <script>
 // Le jour où Crampon est ouverte à tous sur le Play Store : passer à true.
@@ -374,10 +394,8 @@ async function carte(t) {
 }
 
 $("ecrire").href = "mailto:" + ["romaingibus", "gmail.com"].join("@") + "?subject=Crampon";
-// Thèmes de l'accueil : à ne pas confondre avec un trajet, un groupe ou un ami, qui passent aussi par le #
-const THEMES = ["", "preparer", "naviguer", "rassurer", "partager"];
 const hash = location.hash.slice(1), CODE = /^[0-9A-Za-z]{12}$/;
-function accueil(abime) { $("accueil").hidden = false; $("abime").hidden = !abime; if (APPSTORE) $("sur-iphone").href = APPSTORE; if (PUBLIEE) $("sur-android").href = STORE; if (hash && THEMES.includes(hash)) $(hash).scrollIntoView(); }
+function accueil(abime) { document.documentElement.classList.remove("lien"); $("abime").hidden = !abime; if (APPSTORE) $("sur-iphone").href = APPSTORE; if (PUBLIEE) $("sur-android").href = STORE; if (hash && THEMES.includes(hash)) $(hash).scrollIntoView(); }
 (async () => {
   if (hash[0] === "G" && CODE.test(hash.slice(1))) return inviter(hash.slice(1));
   if (hash[0] === "A" && hash[13] === "." && CODE.test(hash.slice(1, 13))) {
@@ -397,7 +415,7 @@ function accueil(abime) { $("accueil").hidden = false; $("abime").hidden = !abim
   const t = hash ? lire(hash) : null;
   if (t) montrerTrajet(t, hash); else accueil(/(^|&)g=/.test(hash));
 })();
-addEventListener("hashchange", () => { if ($("accueil").hidden || !THEMES.includes(location.hash.slice(1))) location.reload(); });
+addEventListener("hashchange", () => { if (document.documentElement.classList.contains("lien") || !THEMES.includes(location.hash.slice(1))) location.reload(); });
 </script>
 </body>
 </html>

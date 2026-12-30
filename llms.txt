@@ -1,0 +1,26 @@
+# Crampon
+
+> Appli GPS tout-terrain gratuite, en français, pour la France et la Belgique. Elle trace des boucles sur les chemins à la distance voulue et guide virage par virage, même sans réseau. Quad, SSV, moto, 4x4, VTT, gravel, randonnée et trail.
+
+Crampon (ou Crampon GPS) est éditée par Romain Gibert. Sans compte, sans publicité. L'appli Android (12 ou plus récent) est en test avant sa sortie sur Google Play ; la version iPhone est en préparation. La préparation de trajets sur ordinateur est ouverte à tous.
+
+Un tracé n'est pas une autorisation de passage : les panneaux, les barrières et les arrêtés décident.
+
+## Pages
+
+- [Accueil](https://crampongps.com/) : ce que fait l'appli
+- [Préparer un trajet sur ordinateur](https://crampongps.com/pc/) : boucle, A vers B ou point par point, export GPX
+- [Le GPS pour quad et SSV, sur ton téléphone](https://crampongps.com/gps-quad) : Une appli GPS pour le quad et le SSV : boucles sur les chemins, largeur de la machine, guidage sans réseau, gros boutons pour les gants et sorties en groupe.
+- [Un GPS moto pour sortir du bitume](https://crampongps.com/gps-moto) : Itinéraires moto sur les chemins : boucles pour trail ou enduro, difficulté au choix, GPX, roadbook et guidage sans réseau. Sur téléphone et ordinateur.
+- [Préparer un itinéraire en 4x4](https://crampongps.com/gps-4x4) : Prépare une balade en 4x4 sur les pistes : boucles à la distance voulue, largeur du véhicule, passages trop cassants évités, étapes et roadbook.
+- [Créer une boucle VTT depuis chez toi](https://crampongps.com/itineraire-vtt) : Crée une boucle VTT à la distance voulue : sentiers et chemins, niveau technique, dénivelé, export GPX et guidage sans réseau. Gratuit, sans compte.
+- [Créer un itinéraire gravel qui roule](https://crampongps.com/itineraire-gravel) : Crée un itinéraire gravel : pistes roulantes et petites routes, sans sentiers techniques ni sable. Boucle à la distance voulue, GPX et étapes.
+- [Créer une boucle de rando ou de trail](https://crampongps.com/rando-trail) : Crée une randonnée en boucle dès 5 km : sentiers balisés préférés, durée selon le dénivelé, GPX et guidage sans réseau. Pour la marche et le trail.
+- [Créer une boucle GPX à partir d'une distance](https://crampongps.com/boucle-gpx) : Donne un départ et une distance : Crampon trace une boucle sur les chemins, à télécharger en GPX. Gratuit, sans compte. Quad, moto, 4x4, VTT, gravel, rando.
+- [Préparer un itinéraire par étapes](https://crampongps.com/itineraire-etapes) : Prépare un itinéraire de plusieurs jours : jusqu'à 15 étapes, un lien pour tout le groupe et un GPX par jour. À moteur, à vélo ou à pied.
+- [Un roadbook créé à partir de ton tracé](https://crampongps.com/roadbook) : Un roadbook créé tout seul à partir de ton tracé : croisements dessinés case par case, distances, notes et alertes. Pour le quad, la moto et le 4x4.
+- [Rouler en groupe sans se perdre](https://crampongps.com/sortie-groupe) : Roulez ou marchez ensemble sans vous perdre : un lien, et chacun voit les autres en direct sur la carte. Messages rapides, positions chiffrées, 12 h au plus.
+- [Base arrière : tes proches te suivent en direct](https://crampongps.com/base-arriere) : Tes proches suivent ta sortie en direct sur une page web, sans installer d'appli. Position, trajet, batterie, et un SMS prêt en cas de pépin.
+- [Où rouler en quad, moto, 4x4 ou VTT : quels chemins sont autorisés ?](https://crampongps.com/chemins-autorises) : Chemin rural, chemin privé, forêt, sentier : ce que dit la loi pour le quad, la moto, le 4x4, le VTT et la marche en France. Panneaux, amendes, sources.
+- [Questions fréquentes sur Crampon](https://crampongps.com/questions) : Prix, téléphones, pays couverts, chemins autorisés, usage sans réseau, GPX, groupe : les réponses courtes sur Crampon, l'appli GPS tout-terrain.
+- [Confidentialité](https://crampongps.com/confidentialite)

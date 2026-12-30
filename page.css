@@ -1,0 +1,46 @@
+@font-face{font-family:Overpass;src:url(police/overpass.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{--sapin:#17402a;--encre:#16291e;--doux:#4a5f52;--mousse:#f0f5eb;--bouton:#e1eada;--jaune:#ffd400}
+*{box-sizing:border-box}
+html{color-scheme:light}
+body{margin:0;background:#fff;color:var(--encre);font:500 18px/1.6 Overpass,system-ui,sans-serif}
+h1,h2,h3,p,ul,ol{margin:0}
+h1,h2,h3{text-wrap:balance}
+a{color:var(--sapin)}
+a:focus-visible{outline:3px solid var(--jaune);outline-offset:3px}
+.haut{background:var(--sapin);color:#fff;padding:26px 20px 38px}
+.haut>div,article{max-width:760px;margin:0 auto}
+.marque{display:inline-flex;align-items:center;gap:12px;min-height:48px;font-weight:800;font-size:1.25rem;color:#fff;text-decoration:none}
+.marque img{width:44px;height:44px;border-radius:12px}
+h1{margin:28px 0 14px;font-weight:800;font-size:clamp(1.9rem,7vw,3rem);line-height:1.12;letter-spacing:-.01em}
+.haut p{font-size:1.15rem;line-height:1.5}
+article{padding:10px 20px 40px}
+h2{margin:44px 0 10px;font-weight:800;font-size:1.5rem;line-height:1.25}
+h3{margin:26px 0 4px;font-weight:800;font-size:1.15rem;line-height:1.3}
+article p+p,article ul,article ol{margin-top:12px}
+article ul,article ol{padding-left:24px}
+li{margin:7px 0}
+article img{display:block;width:100%;height:auto;margin:26px 0 8px;border-radius:20px;border:1px solid var(--bouton)}
+.b{display:flex;align-items:center;justify-content:center;min-height:60px;max-width:440px;margin:24px 0;padding:14px 22px 10px;border-radius:18px;background:var(--jaune);color:var(--encre);font-weight:800;font-size:1.15rem;line-height:1.2;text-align:center;text-decoration:none}
+.avis{margin-top:20px;padding:16px 20px 13px;border-radius:18px;background:var(--mousse)}
+.defile{overflow-x:auto;margin-top:16px}
+table{width:100%;border-collapse:collapse}
+th,td{padding:12px 14px 10px 0;border-bottom:2px solid var(--mousse);text-align:left;vertical-align:top;line-height:1.45}
+.defile+*{margin-top:16px}
+.defile+h2{margin-top:44px}
+.petit{color:var(--doux);font-size:.95rem}
+footer{padding:28px 20px 40px;background:var(--mousse);color:var(--doux);font-size:.95rem;text-align:center}
+footer p+p{margin-top:8px}
+.plan{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:22px 30px;max-width:760px;margin:0 auto 26px;text-align:left}
+.plan div{display:grid;align-content:start}
+.plan b{color:var(--encre);font-weight:800}
+.plan a{padding:9px 0 5px}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:560px;margin:0 auto}
+th[scope=row]{font-weight:700}
+/* Sur téléphone, un tableau de trois colonnes ou plus devient une suite de fiches */
+@media (max-width:640px){th,td{padding-right:10px}
+.c3 thead,.c4 thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+.c3 tr,.c4 tr{display:block;padding:14px 0 10px;border-bottom:2px solid var(--bouton)}
+.c3 :is(th,td),.c4 :is(th,td){display:block;padding:3px 0;border:0}
+.c3 td::before,.c4 td::before{content:attr(data-t) " : ";font-weight:700}}
+@media (max-width:860px){.surpc{display:none}}
+@media (min-width:861px){.surtel{display:none}}

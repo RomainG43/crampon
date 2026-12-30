@@ -1,0 +1,5 @@
+# Moteurs de recherche et assistants IA : bienvenue
+User-agent: *
+Allow: /
+
+Sitemap: https://crampongps.com/sitemap.xml
