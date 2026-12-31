@@ -18,8 +18,9 @@ jobs:
       - run: |
           gh release view donnees >/dev/null 2>&1 || gh release create donnees --latest=false --title "Données d'itinéraire" --notes "Fichiers rd5 du projet BRouter (https://brouter.de), tirés d'OpenStreetMap. © les contributeurs d'OpenStreetMap, licence ODbL 1.0. Copie hebdomadaire pour l'appli Crampon."
           mkdir -p d; cd d
-          # E5_N50 : est de la Belgique (Liège, Spa), pour les testeurs belges. Les quatre derniers : reste de l'Espagne et Portugal, à partir de la version 72
-          for f in E0_N45 E0_N40 E5_N45 E5_N40 W5_N45 W5_N40 E0_N50 E5_N50 W10_N40 E0_N35 W5_N35 W10_N35; do
+          # E5_N50 : est de la Belgique (Liège, Spa), pour les testeurs belges. W10_N40 à W10_N35 : reste de l'Espagne et Portugal, à partir de la version 72
+          # E5_N35 à E10_N50 : Sardaigne, reste de l'Italie, est et nord de l'Allemagne, à partir de la version 74
+          for f in E0_N45 E0_N40 E5_N45 E5_N40 W5_N45 W5_N40 E0_N50 E5_N50 W10_N40 E0_N35 W5_N35 W10_N35 E5_N35 E10_N45 E10_N40 E10_N35 E15_N40 E15_N35 E10_N50; do
             curl -fsS --retry 3 --retry-delay 30 -A "Crampon-copie/1.0 (+https://github.com/RomainG43/crampon)" -o $f.rd5 https://brouter.de/brouter/segments4/$f.rd5
             # Un fichier vide ou tronqué ne remplace jamais le précédent
             [ "$(stat -c %s $f.rd5)" -gt 100000 ] || { echo "$f trop petit"; exit 1; }
@@ -36,7 +37,7 @@ jobs:
           git config user.name "Copie automatique"; git config user.email "actions@users.noreply.github.com"
           git add donnees.json; git commit -qm "Données d'itinéraire du $(date +%F)" || true; git push -q
       - run: |
-          for f in E0_N45 W5_N40 E5_N50 W10_N40 E0_N35 W5_N35 W10_N35; do
+          for f in E0_N45 W5_N40 E5_N50 W10_N40 E0_N35 W5_N35 W10_N35 E5_N35 E10_N45 E10_N40 E10_N35 E15_N40 E15_N35 E10_N50; do
             U=https://github.com/RomainG43/crampon/releases/download/donnees/$f.rd5
             echo "CF HEAD $f $(curl -sIL -o /dev/null -w '%{http_code} %header{content-length} %header{etag}' $U)"
             echo "CF PART $f $(curl -sL -r 1000-1999 -o /dev/null -w '%{http_code} %{size_download}' $U)"
