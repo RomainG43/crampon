@@ -27,7 +27,17 @@ jobs:
             sleep 5
           done
           ls -l
-          for f in *.rd5; do gh release upload donnees $f --clobber -R "$GITHUB_REPOSITORY"; done
+          # Un fichier déjà en ligne à l'identique n'est pas touché. GitHub répond parfois « 500 » au remplacement alors que
+          # l'ancien fichier est déjà effacé : on réessaie jusqu'à ce que le nouveau soit bien en place
+          enligne() { gh api "repos/$GITHUB_REPOSITORY/releases/tags/donnees" -q ".assets[]|select(.name==\"$1\" and .state==\"uploaded\")|.digest"; }
+          for f in *.rd5; do
+            S="sha256:$(sha256sum $f | cut -d' ' -f1)"
+            for n in 1 2 3 4 5 6; do
+              [ "$(enligne $f || true)" = "$S" ] && { echo "en ligne $f"; continue 2; }
+              gh release upload donnees $f --clobber -R "$GITHUB_REPOSITORY" || sleep $((n * 15))
+            done
+            [ "$(enligne $f || true)" = "$S" ] || { echo "$f pas en ligne"; exit 1; }
+          done
           python3 - <<'P'
           import json,glob,os,datetime
           json.dump({"date":datetime.date.today().isoformat(),"fichiers":{f[:-4]:os.path.getsize(f) for f in sorted(glob.glob("*.rd5"))}},open("../donnees.json","w"),indent=1)
