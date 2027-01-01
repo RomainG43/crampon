@@ -320,18 +320,19 @@ async function chercher(code) {
   const cle = await crypto.subtle.importKey("raw", await deriver("cle", code), "AES-GCM", false, ["decrypt"]);
   return new TextDecoder().decode(await crypto.subtle.decrypt({ name: "AES-GCM", iv: d.slice(0, 12) }, cle, d.slice(12)));
 }
-/** Ouvre l'appli ; si elle n'est pas là, Android revient ici avec ?absent. */
-const versAppli = (cible, hash) => "intent://" + cible + "#Intent;scheme=crampon;S.browser_fallback_url=" + encodeURIComponent(location.origin + location.pathname + "?absent#" + hash) + ";end";
+const mobile = android || iphone;
+/** Ouvre l'appli ; si elle n'est pas là, Android revient ici avec ?absent. L'iPhone, lui, ne dit rien à la page. */
+const versAppli = (cible, hash) => iphone ? "crampon://" + cible : "intent://" + cible + "#Intent;scheme=crampon;S.browser_fallback_url=" + encodeURIComponent(location.origin + location.pathname + "?absent#" + hash) + ";end";
 
 function message(titre, texte) {
   $("message").hidden = false; $("mtitre").textContent = titre; $("mtexte").textContent = texte;
 }
 function inviter(code) {
   document.title = "Sortie en groupe sur Crampon";
-  message("Une sortie ensemble ?", android
+  message("Une sortie ensemble ?", mobile
     ? "Rejoins la sortie pour voir les autres en direct sur la carte. Ils verront aussi ta position, jusqu'à ce que tu quittes le groupe."
-    : "Ouvre ce lien sur un téléphone Android pour voir les autres en direct sur la carte. La version iPhone arrive bientôt.");
-  if (!android) return;
+    : "Ouvre ce lien sur un téléphone pour voir les autres en direct sur la carte.");
+  if (!mobile) return;
   $("rejoindre").href = versAppli("groupe?c=" + code, "G" + code); $("rejoindre").hidden = false;
   $("installer3").hidden = false; boutonStore($("installer3"));
   $("mabsent").hidden = !new URLSearchParams(location.search).has("absent");
@@ -339,10 +340,10 @@ function inviter(code) {
 
 function ajouterAmi(code, nom) {
   document.title = nom + " sur Crampon";
-  message(nom + " t'invite sur Crampon", android
+  message(nom + " t'invite sur Crampon", mobile
     ? "Ajoute " + nom + " à tes amis dans Crampon : vous pourrez vous inviter à une sortie sans vous renvoyer de lien."
-    : "Ouvre ce lien sur un téléphone Android pour ajouter " + nom + " à tes amis dans Crampon. La version iPhone arrive bientôt.");
-  if (!android) return;
+    : "Ouvre ce lien sur un téléphone pour ajouter " + nom + " à tes amis dans Crampon.");
+  if (!mobile) return;
   const n = encodeURIComponent(nom);
   $("rejoindre").textContent = "Ajouter dans Crampon";
   $("rejoindre").href = versAppli("ami?c=" + code + "&n=" + n, "A" + code + "." + n); $("rejoindre").hidden = false;
@@ -352,8 +353,8 @@ function ajouterAmi(code, nom) {
 
 function recevoirLieux(h, code, n) {
   document.title = "Tes lieux dans Crampon";
-  message(n > 1 ? "Tes " + n + " lieux sont prêts" : "Ton lieu est prêt", android ? "Ouvre Crampon pour les garder sur ce téléphone." : "Scanne ce code avec le téléphone où Crampon est installée.");
-  if (!android) return;
+  message(n > 1 ? "Tes " + n + " lieux sont prêts" : "Ton lieu est prêt", mobile ? "Ouvre Crampon pour les garder sur ce téléphone." : "Scanne ce code avec le téléphone où Crampon est installée.");
+  if (!mobile) return;
   $("rejoindre").textContent = "Ouvrir dans Crampon";
   $("rejoindre").href = versAppli("boucle?" + h, code); $("rejoindre").hidden = false;
   $("mabsent").hidden = !new URLSearchParams(location.search).has("absent");
@@ -377,13 +378,13 @@ function montrerTrajet(t, hash, court) {
   const absent = new URLSearchParams(location.search).has("absent");
   $("absent").hidden = !absent;
   boutonStore($("installer"), court ? "c=" + court : hash);
-  if (android) {
+  if (mobile) {
     $("ouvrir").href = versAppli("boucle?" + hash, court || hash);
     $("ouvrir").hidden = false;
     if (absent && PUBLIEE) { $("ouvrir").classList.remove("fort"); $("installer").classList.add("fort"); $("installer").after($("ouvrir")); }
-    $("note").textContent = PUBLIEE ? "Une fois Crampon installée, reviens sur ce lien et touche « Ouvrir dans Crampon »." : "Pas encore l'appli ? Le fichier GPX s'ouvre dans la plupart des GPS.";
+    $("note").textContent = (iphone ? APPSTORE : PUBLIEE) ? "Une fois Crampon installée, reviens sur ce lien et touche « Ouvrir dans Crampon »." : "Pas encore l'appli ? Le fichier GPX s'ouvre dans la plupart des GPS.";
   } else {
-    $("note").textContent = (iphone ? "Crampon arrive bientôt sur iPhone. En attendant, le" : "Crampon s'utilise sur un téléphone. Sur un ordinateur, le") + " fichier GPX s'ouvre dans la plupart des GPS.";
+    $("note").textContent = "Crampon s'utilise sur un téléphone. Sur un ordinateur, le fichier GPX s'ouvre dans la plupart des GPS.";
     $("gpx").classList.add("fort");
   }
   $("gpx").onclick = () => {
