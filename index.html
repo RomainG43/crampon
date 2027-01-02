@@ -383,6 +383,8 @@ function montrerTrajet(t, hash, court) {
     $("ouvrir").hidden = false;
     if (absent && PUBLIEE) { $("ouvrir").classList.remove("fort"); $("installer").classList.add("fort"); $("installer").after($("ouvrir")); }
     $("note").textContent = (iphone ? APPSTORE : PUBLIEE) ? "Une fois Crampon installée, reviens sur ce lien et touche « Ouvrir dans Crampon »." : "Pas encore l'appli ? Le fichier GPX s'ouvre dans la plupart des GPS.";
+    // Tant que l'appli n'est pas sortie sur ce téléphone, le GPX d'abord. S'inverse tout seul : APPSTORE et PUBLIEE
+    if (!(iphone ? APPSTORE : PUBLIEE)) { $("gpx").classList.add("fort"); $("ouvrir").classList.remove("fort"); $("ouvrir").before($("gpx")); }
   } else {
     $("note").textContent = "Crampon s'utilise sur un téléphone. Sur un ordinateur, le fichier GPX s'ouvre dans la plupart des GPS.";
     $("gpx").classList.add("fort");
